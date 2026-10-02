@@ -6,28 +6,225 @@ def to_decimal(value):
         return None
 
     try:
-        return Decimal(str(value).replace(",", "."))
+        text = str(value).strip()
+
+        text = (
+            text.replace("€", "")
+            .replace("$", "")
+            .replace("£", "")
+            .replace("₹", "")
+            .replace("%", "")
+            .strip()
+        )
+
+        return Decimal(text.replace(",", "."))
+
     except (InvalidOperation, ValueError, TypeError):
         return None
+
+
+def money_equal(a, b, tolerance=Decimal("0.01")):
+    if a is None or b is None:
+        return False
+
+    return abs(a - b) <= tolerance
+
+
+def calculate_line_total(item):
+    quantity = to_decimal(item.get("quantity"))
+    unit_price = to_decimal(item.get("unit_price"))
+
+    if quantity is None or unit_price is None:
+        return None
+
+    base = quantity * unit_price
+
+    discount_percentage = to_decimal(
+        item.get("discount_percentage")
+    )
+
+    discount = to_decimal(
+        item.get("discount")
+    )
+
+    if (
+        discount_percentage is not None
+        and discount_percentage != 0
+    ):
+        base = base - (
+            base
+            * abs(discount_percentage)
+            / Decimal("100")
+        )
+
+    elif (
+        discount is not None
+        and discount != 0
+        and quantity != 0
+    ):
+        base = (
+            unit_price
+            - abs(discount) / abs(quantity)
+        ) * quantity
+
+    return base.quantize(Decimal("0.01"))
+
+
+def calculate_line_items_total(result):
+    total = Decimal("0")
+
+    for item in result.get("line_items", []):
+        line_total = to_decimal(
+            item.get("total")
+        )
+
+        if line_total is not None:
+            total += line_total
+
+        else:
+            calculated = calculate_line_total(item)
+
+            if calculated is not None:
+                total += calculated
+
+    return total.quantize(Decimal("0.01"))
+
+
+def calculate_line_tax_total(result):
+    total = Decimal("0")
+
+    for item in result.get("line_items", []):
+        tax_amount = to_decimal(
+            item.get("tax_amount")
+        )
+
+        if tax_amount is not None:
+            total += tax_amount
+            continue
+
+        taxes = item.get("taxes") or []
+
+        for tax in taxes:
+            amount = to_decimal(
+                tax.get("tax_amount")
+            )
+
+            if amount is not None:
+                total += amount
+
+    return total.quantize(Decimal("0.01"))
+
+
+def calculate_header_tax_total(result):
+    total = Decimal("0")
+
+    taxes = result.get("taxes") or []
+
+    for tax in taxes:
+        tax_amount = to_decimal(
+            tax.get("tax_amount")
+        )
+
+        if tax_amount is not None:
+            total += tax_amount
+
+    return total.quantize(Decimal("0.01"))
+
+
+def calculate_other_charges(result):
+    total = Decimal("0")
+
+    fields = [
+        "freight_charges",
+        "insurance_charges",
+        "extra_charges",
+        "excise_duties",
+    ]
+
+    for field in fields:
+        value = to_decimal(
+            result.get(field)
+        )
+
+        if value is not None:
+            total += value
+
+    return total.quantize(Decimal("0.01"))
+
+
+def calculate_expected_gross(result):
+    subtotal = to_decimal(
+        result.get("subtotal")
+    )
+
+    tax = to_decimal(
+        result.get("total_tax_amount")
+    )
+
+    discount = to_decimal(
+        result.get("discount_amount")
+    )
+
+    charges = calculate_other_charges(result)
+
+    if subtotal is None:
+        subtotal = calculate_line_items_total(result)
+
+    if tax is None:
+        tax = Decimal("0")
+
+    if discount is None:
+        discount = Decimal("0")
+
+    expected_gross = (
+        subtotal
+        - abs(discount)
+        + charges
+        + tax
+    )
+
+    return expected_gross.quantize(
+        Decimal("0.01")
+    )
 
 
 def validate_line_items(result):
     errors = []
 
-    for index, item in enumerate(result.get("line_items", []), start=1):
-        quantity = to_decimal(item.get("quantity"))
-        unit_price = to_decimal(item.get("unit_price"))
-        total = to_decimal(item.get("total"))
+    for index, item in enumerate(
+        result.get("line_items", []),
+        start=1
+    ):
+        quantity = to_decimal(
+            item.get("quantity")
+        )
 
-        if quantity is None or unit_price is None or total is None:
+        unit_price = to_decimal(
+            item.get("unit_price")
+        )
+
+        declared_total = to_decimal(
+            item.get("total")
+        )
+
+        if (
+            quantity is None
+            or unit_price is None
+            or declared_total is None
+        ):
             continue
 
-        expected_total = quantity * unit_price
+        expected_total = calculate_line_total(
+            item
+        )
 
-        if abs(expected_total - total) > Decimal("0.01"):
+        if not money_equal(
+            expected_total,
+            declared_total
+        ):
             errors.append(
-                f"Line {index}: quantity × unit_price "
-                f"does not match total"
+                f"Line {index}: quantity x "
+                f"unit_price does not match total"
             )
 
     return errors
@@ -36,42 +233,53 @@ def validate_line_items(result):
 def validate_subtotal(result):
     errors = []
 
-    subtotal = to_decimal(result.get("subtotal"))
+    subtotal = to_decimal(
+        result.get("subtotal")
+    )
 
     if subtotal is None:
         return errors
 
-    line_total_sum = Decimal("0")
+    complete_line_total = Decimal("0")
+    incomplete_lines = 0
 
     for item in result.get("line_items", []):
-        total = to_decimal(item.get("total"))
-
-        if total is not None:
-            line_total_sum += total
-
-    if abs(line_total_sum - subtotal) > Decimal("0.01"):
-        errors.append(
-            "Sum of line item totals does not match subtotal"
+        quantity = to_decimal(
+            item.get("quantity")
         )
 
-    return errors
+        unit_price = to_decimal(
+            item.get("unit_price")
+        )
 
+        total = to_decimal(
+            item.get("total")
+        )
 
-def validate_gross_total(result):
-    errors = []
+        if (
+            quantity is None
+            or unit_price is None
+            or total is None
+        ):
+            incomplete_lines += 1
+            continue
 
-    subtotal = to_decimal(result.get("subtotal"))
-    tax_total = to_decimal(result.get("total_tax_amount"))
-    gross_total = to_decimal(result.get("gross_total"))
+        complete_line_total += total
 
-    if subtotal is None or tax_total is None or gross_total is None:
+    complete_line_total = complete_line_total.quantize(
+        Decimal("0.01")
+    )
+
+    if incomplete_lines > 0:
         return errors
 
-    expected_gross = subtotal + tax_total
-
-    if abs(expected_gross - gross_total) > Decimal("0.01"):
+    if not money_equal(
+        complete_line_total,
+        subtotal
+    ):
         errors.append(
-            "Subtotal + tax does not match gross total"
+            "Sum of line item totals does not "
+            "match subtotal"
         )
 
     return errors
@@ -80,23 +288,94 @@ def validate_gross_total(result):
 def validate_tax(result):
     errors = []
 
-    total_tax = Decimal("0")
-
-    for tax in result.get("taxes", []):
-        tax_amount = to_decimal(tax.get("tax_amount"))
-
-        if tax_amount is not None:
-            total_tax += tax_amount
-
     declared_tax = to_decimal(
         result.get("total_tax_amount")
     )
 
-    if declared_tax is not None:
-        if abs(total_tax - declared_tax) > Decimal("0.01"):
-            errors.append(
-                "Tax line amounts do not match total_tax_amount"
-            )
+    if declared_tax is None:
+        return errors
+
+    header_tax = calculate_header_tax_total(
+        result
+    )
+
+    line_tax = calculate_line_tax_total(
+        result
+    )
+
+    calculated_tax = (
+        header_tax + line_tax
+    ).quantize(
+        Decimal("0.01")
+    )
+
+    if calculated_tax == Decimal("0"):
+        return errors
+
+    if not money_equal(
+        calculated_tax,
+        declared_tax
+    ):
+        errors.append(
+            "Tax line amounts do not match "
+            "total_tax_amount"
+        )
+
+    return errors
+
+
+def validate_gross_total(result):
+    errors = []
+
+    gross_total = to_decimal(
+        result.get("gross_total")
+    )
+
+    if gross_total is None:
+        return errors
+
+    subtotal = to_decimal(
+        result.get("subtotal")
+    )
+
+    tax = to_decimal(
+        result.get("total_tax_amount")
+    )
+
+    discount = to_decimal(
+        result.get("discount_amount")
+    )
+
+    charges = calculate_other_charges(
+        result
+    )
+
+    if subtotal is None:
+        return errors
+
+    if tax is None:
+        tax = Decimal("0")
+
+    if discount is None:
+        discount = Decimal("0")
+
+    expected_gross = (
+        subtotal
+        - abs(discount)
+        + charges
+        + tax
+    ).quantize(
+        Decimal("0.01")
+    )
+
+    if not money_equal(
+        expected_gross,
+        gross_total
+    ):
+        errors.append(
+            "ERP recomputed gross does not "
+            "match document gross total"
+        )
 
     return errors
 
@@ -109,7 +388,7 @@ def validate_required_fields(result):
         "invoice_date",
         "currency",
         "gross_total",
-        "subtotal"
+        "subtotal",
     ]
 
     for field in required_fields:
@@ -120,7 +399,10 @@ def validate_required_fields(result):
                 f"Missing required field: {field}"
             )
 
-    supplier = result.get("supplier", {})
+    supplier = result.get(
+        "supplier",
+        {}
+    )
 
     if not supplier.get("name"):
         errors.append(

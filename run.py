@@ -22,28 +22,28 @@ OUTPUT_DIR = Path("output")
 
 
 def resolve_master_data(result):
-    # Resolve supplier against master data
+    # Match supplier against master data.
     result["supplier"]["supplier_id"] = match_supplier(
         result["supplier"]
     )
 
-    # Resolve buyer information
+    # Resolve buyer information.
     result["buyer"] = resolve_buyer(
         result.get("buyer", {})
     )
 
-    # Resolve payment term
+    # Resolve payment terms from invoice and due dates.
     result["payment_term_id"] = resolve_payment_term(
         result.get("invoice_date", ""),
         result.get("due_date", "")
     )
 
-    # Resolve purchase order
+    # Resolve purchase order.
     result["po_id"] = resolve_po(
         result.get("po_number", "")
     )
 
-    # Resolve tax information
+    # Resolve tax type code.
     supplier_vat = result["supplier"].get("vat_id", "")
     supplier_country = ""
 
@@ -69,29 +69,28 @@ def resolve_master_data(result):
 
 
 def process_pdf(pdf_path):
-    # Step 1: Ingest PDF
+    # Step 1: Ingest PDF.
     document = ingest_pdf(str(pdf_path))
 
-    # Step 2: Extract text and OCR content
+    # Step 2: Extract text/OCR content.
     extracted = extract_content(document)
 
-    # Step 3: Convert extracted pages into one text string
+    # Step 3: Convert extracted content into plain text.
     document_text = "\n\n".join(
         page.get("text", "")
         for page in extracted.get("pages", [])
-        if page.get("text")
     )
 
-    # Step 4: Extract structured fields using LLM
+    # Step 4: Extract structured fields using the LLM.
     understood = extract_fields(document_text)
 
-    # Step 5: Normalize extracted data
+    # Step 5: Normalize extracted fields to project schema.
     result = normalize(understood)
 
-    # Step 6: Resolve master data
+    # Step 6: Resolve master data.
     result = resolve_master_data(result)
 
-    # Step 7: Validate invoice
+    # Step 7: Validate the normalized invoice.
     validation_errors = validate_autodraft(result)
 
     result["validation"] = {
@@ -99,13 +98,14 @@ def process_pdf(pdf_path):
         "errors": validation_errors
     }
 
-    # Step 8: Make final business decision
+    # Step 8: Make final processing decision.
     result["decision"] = make_decision(result)
 
     return result
 
 
 def build_output(pdf_path, result):
+    # Get final decision status.
     status = result.get(
         "decision",
         {}
@@ -114,7 +114,7 @@ def build_output(pdf_path, result):
         ""
     )
 
-    # Processing error
+    # Handle processing errors.
     if status == "PROCESSING_ERROR":
         return {
             "file": pdf_path.name,
@@ -126,7 +126,7 @@ def build_output(pdf_path, result):
             )
         }
 
-    # Invoice is ready for payable draft
+    # Invoice is ready for draft.
     if status == "READY_FOR_DRAFT":
         payable = dict(result)
 
@@ -139,7 +139,7 @@ def build_output(pdf_path, result):
             "declined": []
         }
 
-    # Invoice requires review
+    # Invoice needs review.
     return {
         "file": pdf_path.name,
         "payables": [],
@@ -161,7 +161,7 @@ def build_output(pdf_path, result):
 
 
 def save_output(pdf_path, output_data):
-    # Create output directory if required
+    # Create output directory if needed.
     OUTPUT_DIR.mkdir(
         parents=True,
         exist_ok=True
@@ -184,6 +184,24 @@ def save_output(pdf_path, output_data):
     return output_file
 
 
+def print_debug_result(result):
+    # Print the complete internal result.
+    # This helps diagnose extraction and validation problems.
+    print()
+    print("# DEBUG RESULT")
+    print()
+
+    print(
+        json.dumps(
+            result,
+            indent=2,
+            ensure_ascii=False
+        )
+    )
+
+    print()
+
+
 def process_single(pdf_path):
     print()
     print(f"Processing: {pdf_path.name}")
@@ -191,6 +209,9 @@ def process_single(pdf_path):
 
     try:
         result = process_pdf(pdf_path)
+
+        # Temporary diagnostic output.
+        print_debug_result(result)
 
         output_data = build_output(
             pdf_path,
@@ -202,7 +223,6 @@ def process_single(pdf_path):
             output_data
         )
 
-        print()
         print("RESULT")
         print()
 
@@ -241,7 +261,7 @@ def process_single(pdf_path):
 
 
 def process_all():
-    # Find all PDF documents
+    # Find all PDFs.
     pdf_files = sorted(
         DOCUMENTS_DIR.glob("*.pdf")
     )
@@ -297,8 +317,10 @@ def process_all():
 
             if status == "READY_FOR_DRAFT":
                 ready += 1
+
             elif status == "NEEDS_REVIEW":
                 review += 1
+
             elif status == "PROCESSING_ERROR":
                 errors += 1
 
@@ -340,23 +362,18 @@ def process_all():
     print()
     print("BATCH SUMMARY")
     print()
-
     print(
         f"Total documents: {len(pdf_files)}"
     )
-
     print(
         f"Ready for draft: {ready}"
     )
-
     print(
         f"Needs review: {review}"
     )
-
     print(
         f"Processing errors: {errors}"
     )
-
     print()
     print(
         f"Output directory: {OUTPUT_DIR}"
@@ -364,38 +381,25 @@ def process_all():
 
 
 def main():
-    # No argument means process default invoice
+    # No argument means process the default invoice.
     if len(sys.argv) == 1:
         pdf_path = DOCUMENTS_DIR / "INV-01.pdf"
-
-        if not pdf_path.exists():
-            print(
-                f"Default document not found: {pdf_path}"
-            )
-            return
-
         process_single(pdf_path)
         return
 
     argument = sys.argv[1]
 
-    # Process all documents
+    # Process all PDFs.
     if argument == "--all":
         process_all()
         return
 
-    # Process specific PDF
+    # Process one specific PDF.
     pdf_path = Path(argument)
 
     if not pdf_path.exists():
         print(
             f"File not found: {pdf_path}"
-        )
-        return
-
-    if pdf_path.suffix.lower() != ".pdf":
-        print(
-            "Input must be a PDF file."
         )
         return
 
