@@ -98,39 +98,92 @@ def _header_taxes(taxes: Any, net_base: float) -> float:
 
 
 def erp_book(payable: dict) -> dict:
-    """Recompute the gross the ERP will book for one payable, from its raw components.
-    Returns {"will_book_gross": <2dp float>, "currency": <str>}."""
+    """Recompute the gross the ERP will book for one payable.
+
+    Uses the document subtotal as the primary net base,
+    applies the header discount, and adds applicable tax.
+
+    Charges such as freight are not automatically added again
+    because they may already be included in the document subtotal.
+
+    Returns:
+        {
+            "will_book_gross": <2dp float>,
+            "currency": <str>
+        }
+    """
+
     if not isinstance(payable, dict):
-        raise ValueError("payable must be a JSON object")
+        raise ValueError(
+            "payable must be a JSON object"
+        )
 
-    item_discounted_total = 0.0
-    line_tax_total = 0.0
-    for li in (payable.get("line_items") or []):
-        if not isinstance(li, dict):
-            raise ValueError("each line_items[] entry must be a JSON object")
-        base = _line_base(li)
-        item_discounted_total += base
-        line_tax_total += _line_taxes(li, base)
-
-    header_discount = abs(num(payable.get("discount_amount")))
-    net_base = item_discounted_total - header_discount
-    header_tax = _header_taxes(payable.get("taxes"), net_base)
-
-    other_charges = (
-        num(payable.get("freight_charges"))
-        + num(payable.get("insurance_charges"))
-        + num(payable.get("extra_charges"))
-        + num(payable.get("excise_duties"))
+    subtotal = num(
+        payable.get("subtotal")
     )
+
+    if subtotal == 0.0:
+        item_total = 0.0
+
+        for li in (
+            payable.get("line_items") or []
+        ):
+            if not isinstance(li, dict):
+                raise ValueError(
+                    "each line_items[] entry must be "
+                    "a JSON object"
+                )
+
+            item_total += _line_base(li)
+
+        subtotal = item_total
+
+    header_discount = abs(
+        num(
+            payable.get("discount_amount")
+        )
+    )
+
+    net_base = (
+        subtotal - header_discount
+    )
+
+    header_tax = _header_taxes(
+        payable.get("taxes"),
+        net_base
+    )
+
+    line_tax_total = 0.0
+
+    for li in (
+        payable.get("line_items") or []
+    ):
+        if not isinstance(li, dict):
+            raise ValueError(
+                "each line_items[] entry must be "
+                "a JSON object"
+            )
+
+        base = _line_base(li)
+
+        line_tax_total += _line_taxes(
+            li,
+            base
+        )
 
     gross = round2(
-        item_discounted_total
-        - header_discount
+        net_base
         + line_tax_total
         + header_tax
-        + other_charges
     )
-    return {"will_book_gross": gross, "currency": payable.get("currency", "") or ""}
+
+    return {
+        "will_book_gross": gross,
+        "currency": (
+            payable.get("currency", "")
+            or ""
+        )
+    }
 
 
 if __name__ == "__main__":

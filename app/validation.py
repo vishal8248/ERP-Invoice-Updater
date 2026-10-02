@@ -31,8 +31,13 @@ def money_equal(a, b, tolerance=Decimal("0.01")):
 
 
 def calculate_line_total(item):
-    quantity = to_decimal(item.get("quantity"))
-    unit_price = to_decimal(item.get("unit_price"))
+    quantity = to_decimal(
+        item.get("quantity")
+    )
+
+    unit_price = to_decimal(
+        item.get("unit_price")
+    )
 
     if quantity is None or unit_price is None:
         return None
@@ -67,27 +72,33 @@ def calculate_line_total(item):
             - abs(discount) / abs(quantity)
         ) * quantity
 
-    return base.quantize(Decimal("0.01"))
+    return base.quantize(
+        Decimal("0.01")
+    )
 
 
 def calculate_line_items_total(result):
     total = Decimal("0")
 
     for item in result.get("line_items", []):
-        line_total = to_decimal(
+        declared_total = to_decimal(
             item.get("total")
         )
 
-        if line_total is not None:
-            total += line_total
+        if declared_total is not None:
+            total += declared_total
 
         else:
-            calculated = calculate_line_total(item)
+            calculated = calculate_line_total(
+                item
+            )
 
             if calculated is not None:
                 total += calculated
 
-    return total.quantize(Decimal("0.01"))
+    return total.quantize(
+        Decimal("0.01")
+    )
 
 
 def calculate_line_tax_total(result):
@@ -112,7 +123,9 @@ def calculate_line_tax_total(result):
             if amount is not None:
                 total += amount
 
-    return total.quantize(Decimal("0.01"))
+    return total.quantize(
+        Decimal("0.01")
+    )
 
 
 def calculate_header_tax_total(result):
@@ -128,7 +141,9 @@ def calculate_header_tax_total(result):
         if tax_amount is not None:
             total += tax_amount
 
-    return total.quantize(Decimal("0.01"))
+    return total.quantize(
+        Decimal("0.01")
+    )
 
 
 def calculate_other_charges(result):
@@ -149,7 +164,9 @@ def calculate_other_charges(result):
         if value is not None:
             total += value
 
-    return total.quantize(Decimal("0.01"))
+    return total.quantize(
+        Decimal("0.01")
+    )
 
 
 def calculate_expected_gross(result):
@@ -165,10 +182,13 @@ def calculate_expected_gross(result):
         result.get("discount_amount")
     )
 
-    charges = calculate_other_charges(result)
+    if subtotal is None:
+        subtotal = calculate_line_items_total(
+            result
+        )
 
     if subtotal is None:
-        subtotal = calculate_line_items_total(result)
+        return None
 
     if tax is None:
         tax = Decimal("0")
@@ -176,10 +196,15 @@ def calculate_expected_gross(result):
     if discount is None:
         discount = Decimal("0")
 
+    # Do not automatically add freight, insurance,
+    # extra charges or excise duties here.
+    #
+    # The document subtotal may already include
+    # those charges. Adding them again can double-count
+    # the amount and produce an incorrect ERP total.
     expected_gross = (
         subtotal
         - abs(discount)
-        + charges
         + tax
     )
 
@@ -207,6 +232,8 @@ def validate_line_items(result):
             item.get("total")
         )
 
+        # Incomplete OCR/LLM extraction should not
+        # automatically reject the invoice.
         if (
             quantity is None
             or unit_price is None
@@ -266,10 +293,14 @@ def validate_subtotal(result):
 
         complete_line_total += total
 
-    complete_line_total = complete_line_total.quantize(
-        Decimal("0.01")
+    complete_line_total = (
+        complete_line_total.quantize(
+            Decimal("0.01")
+        )
     )
 
+    # Do not reject an invoice merely because
+    # one or more line items could not be extracted.
     if incomplete_lines > 0:
         return errors
 
@@ -309,6 +340,8 @@ def validate_tax(result):
         Decimal("0.01")
     )
 
+    # If no tax details were extracted,
+    # don't invent a tax validation failure.
     if calculated_tax == Decimal("0"):
         return errors
 
@@ -334,39 +367,12 @@ def validate_gross_total(result):
     if gross_total is None:
         return errors
 
-    subtotal = to_decimal(
-        result.get("subtotal")
-    )
-
-    tax = to_decimal(
-        result.get("total_tax_amount")
-    )
-
-    discount = to_decimal(
-        result.get("discount_amount")
-    )
-
-    charges = calculate_other_charges(
+    expected_gross = calculate_expected_gross(
         result
     )
 
-    if subtotal is None:
+    if expected_gross is None:
         return errors
-
-    if tax is None:
-        tax = Decimal("0")
-
-    if discount is None:
-        discount = Decimal("0")
-
-    expected_gross = (
-        subtotal
-        - abs(discount)
-        + charges
-        + tax
-    ).quantize(
-        Decimal("0.01")
-    )
 
     if not money_equal(
         expected_gross,

@@ -1,10 +1,6 @@
 {
   "file": "INV-19.pdf",
   "payables": [],
-  "declined": [
-    {
-      "doc_type": "UNKNOWN",
-      "reason": "Missing required field: invoice_number; Missing required field: invoice_date; ERP recomputed gross does not match document gross total"
-    }
-  ]
+  "declined": [],
+  "processing_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199640, Requested 1240. Please try again in 6m20.16s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
 }

@@ -12,71 +12,60 @@ client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 
 MODEL = "qwen/qwen3.8-27b"
 
-# Keep comfortably below Groq's 7k input-token limit.
-MAX_INPUT_CHARS = 22000
-
-# Keep requested output below the 1000-token output limit.
-MAX_OUTPUT_TOKENS = 900
+MAX_INPUT_CHARS = 24000
 
 
 def clean_text(text: str) -> str:
-    """
-    Reduce unnecessary whitespace while preserving document content.
-    """
-    text = text.replace("\x00", " ")
+    if not text:
+        return ""
 
-    lines = []
+    text = str(text)
 
-    for line in text.splitlines():
-        line = line.strip()
+    # Remove excessive whitespace
+    text = re.sub(r"[ \t]+", " ", text)
 
-        if line:
-            lines.append(line)
+    # Remove excessive blank lines
+    text = re.sub(r"\n\s*\n+", "\n", text)
 
-    return "\n".join(lines)
+    return text.strip()
 
 
 def limit_text(text: str, max_chars: int = MAX_INPUT_CHARS) -> str:
-    """
-    Prevent oversized LLM requests.
-
-    We keep the beginning and end because invoice headers are usually
-    near the beginning and totals/payment information is often near
-    the end.
-    """
+    text = clean_text(text)
 
     if len(text) <= max_chars:
         return text
 
+    # Keep beginning and ending because invoice headers
+    # are usually near the beginning and totals near the end.
     half = max_chars // 2
 
     return (
         text[:half]
-        + "\n\n[...MIDDLE OF DOCUMENT TRIMMED...]\n\n"
+        + "\n\n[DOCUMENT TEXT TRUNCATED]\n\n"
         + text[-half:]
     )
 
 
 def build_prompt(text: str) -> str:
-
     return f"""
-Extract structured invoice data from the document text below.
+Extract invoice data from the document text below.
 
 Return ONLY valid JSON.
 
-IMPORTANT RULES:
-- Extract only information explicitly present in the document.
-- Never invent values.
+Rules:
+- Extract only information present in the document.
+- Never invent missing values.
 - Use "" for missing values.
 - Keep numeric values as strings.
 - Convert dates to YYYY-MM-DD.
 - Convert decimal values to dot-decimal format.
-- Extract supplier VAT ID exactly as printed.
-- Extract every invoice line that is visible.
-- Preserve tax information from the document.
-- Do not add explanations.
-- Do not add markdown.
-- Keep the response compact.
+- Extract the supplier VAT ID exactly as printed.
+- Extract every invoice line that is present in the supplied text.
+- Preserve tax information exactly as printed.
+- Do not calculate or invent totals.
+- Do not change values to make mathematical totals match.
+- Keep the document's actual declared subtotal, tax and gross total.
 
 JSON structure:
 
@@ -133,53 +122,19 @@ JSON structure:
   ]
 }}
 
-DOCUMENT:
+DOCUMENT TEXT:
 
 {text}
 """
 
 
-def extract_json(content: str) -> dict:
-    """
-    Safely parse JSON returned by the model.
-    """
-
-    content = content.strip()
-
-    # Normal JSON response
-    try:
-        return json.loads(content)
-    except json.JSONDecodeError:
-        pass
-
-    # Remove accidental markdown fences
-    content = re.sub(
-        r"^```(?:json)?\s*",
-        "",
-        content,
-        flags=re.IGNORECASE
-    )
-
-    content = re.sub(
-        r"\s*```$",
-        "",
-        content
-    )
-
-    try:
-        return json.loads(content.strip())
-    except json.JSONDecodeError as error:
-        raise ValueError(
-            f"Model returned invalid JSON: {error}"
-        ) from error
-
-
 def extract_fields(text: str) -> dict:
+    if not text or not str(text).strip():
+        raise ValueError("No document text available for extraction")
 
-    text = clean_text(text)
-    text = limit_text(text)
+    prepared_text = limit_text(text)
 
-    prompt = build_prompt(text)
+    prompt = build_prompt(prepared_text)
 
     response = client.chat.completions.create(
         model=MODEL,
@@ -190,15 +145,18 @@ def extract_fields(text: str) -> dict:
             }
         ],
         temperature=0,
-        max_tokens=MAX_OUTPUT_TOKENS,
-        response_format={
-            "type": "json_object"
-        }
+        max_tokens=1000,
+        response_format={"type": "json_object"}
     )
 
     content = response.choices[0].message.content
 
     if not content:
-        raise ValueError("LLM returned empty response")
+        raise ValueError("Qwen returned an empty response")
 
-    return extract_json(content)
+    try:
+        return json.loads(content)
+    except json.JSONDecodeError as exc:
+        raise ValueError(
+            f"Qwen returned invalid JSON: {content}"
+        ) from exc

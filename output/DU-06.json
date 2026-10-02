@@ -1,10 +1,6 @@
 {
   "file": "DU-06.pdf",
   "payables": [],
-  "declined": [
-    {
-      "doc_type": "UNKNOWN",
-      "reason": "Supplier not found in master data; Tax code not found in master data"
-    }
-  ]
+  "declined": [],
+  "processing_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198877, Requested 2424. Please try again in 9m22.032s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
 }

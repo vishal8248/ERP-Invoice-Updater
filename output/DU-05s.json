@@ -4,7 +4,7 @@
   "declined": [
     {
       "doc_type": "UNKNOWN",
-      "reason": "Missing required field: invoice_number; Missing required field: invoice_date; Missing required field: subtotal; ERP recomputed gross does not match document gross total"
+      "reason": "Missing required field: invoice_number; Missing required field: invoice_date; Missing required field: gross_total; Missing required field: subtotal"
     }
   ]
 }

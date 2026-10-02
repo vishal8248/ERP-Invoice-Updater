@@ -1,5 +1,8 @@
-
 def normalize(extracted: dict) -> dict:
+    supplier = extracted.get("supplier") or {}
+
+    buyer = extracted.get("buyer") or {}
+
     normalized = {
         "invoice_number": extracted.get("invoice_number", ""),
         "invoice_date": extracted.get("invoice_date", ""),
@@ -8,19 +11,19 @@ def normalize(extracted: dict) -> dict:
         "currency": extracted.get("currency", ""),
 
         "supplier": {
-            "name": extracted.get("supplier", {}).get("name", ""),
+            "name": supplier.get("name", ""),
             "supplier_id": "",
-            "address": extracted.get("supplier", {}).get("address", ""),
-            "vat_id": extracted.get("supplier", {}).get("vat_id", "")
+            "address": supplier.get("address", ""),
+            "vat_id": supplier.get("vat_id", "")
         },
 
         "buyer": {
-            "company_code": "",
-            "business_unit_code": "",
-            "location_code": ""
+            "company_code": buyer.get("company_code", ""),
+            "business_unit_code": buyer.get("business_unit_code", ""),
+            "location_code": buyer.get("location_code", "")
         },
 
-        "payment_term_id": "",
+        "payment_term_id": extracted.get("payment_term_id", ""),
         "po_number": extracted.get("po_number", ""),
         "po_id": "",
 
@@ -49,17 +52,30 @@ def normalize(extracted: dict) -> dict:
 
     for item in extracted.get("line_items", []):
         normalized["line_items"].append({
+            "line_number": item.get("line_number", ""),
             "description": item.get("description", ""),
             "item_type": "SERVICE",
-            "uom": item.get("unit_of_measure", ""),
+            "uom": item.get(
+                "unit_of_measure",
+                item.get("uom", "")
+            ),
             "quantity": item.get("quantity", ""),
             "unit_price": item.get("unit_price", ""),
-            "total": item.get("line_total", ""),
-            "discount": "",
-            "discount_percentage": "",
-            "tax_rate": "",
-            "tax_amount": "",
-            "taxes": []
+            "total": item.get(
+                "line_total",
+                item.get("total", "")
+            ),
+
+            "discount": item.get("discount", ""),
+            "discount_percentage": item.get(
+                "discount_percentage",
+                ""
+            ),
+
+            "tax_rate": item.get("tax_rate", ""),
+            "tax_amount": item.get("tax_amount", ""),
+
+            "taxes": item.get("taxes", []) or []
         })
 
     return normalized
