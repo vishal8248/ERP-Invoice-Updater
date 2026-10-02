@@ -1,0 +1,10 @@
+{
+  "file": "HLD-05.pdf",
+  "payables": [],
+  "declined": [
+    {
+      "doc_type": "UNKNOWN",
+      "reason": "Line 1: quantity × unit_price does not match total; Line 2: quantity × unit_price does not match total; Line 3: quantity × unit_price does not match total; Line 4: quantity × unit_price does not match total; Line 5: quantity × unit_price does not match total; Line 6: quantity × unit_price does not match total; Line 8: quantity × unit_price does not match total; Line 10: quantity × unit_price does not match total; Line 11: quantity × unit_price does not match total; Line 12: quantity × unit_price does not match total; Line 13: quantity × unit_price does not match total; Sum of line item totals does not match subtotal; Subtotal + tax does not match gross total"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "file": "INV-21.pdf",
+  "payables": [],
+  "declined": [
+    {
+      "doc_type": "UNKNOWN",
+      "reason": "Line 1: quantity × unit_price does not match total; Sum of line item totals does not match subtotal; Subtotal + tax does not match gross total"
+    }
+  ]
+}

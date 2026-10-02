@@ -18,32 +18,32 @@ from app.decision import make_decision
 
 
 DOCUMENTS_DIR = Path("documents")
-OUTPUT_DIR = Path("outputs")
+OUTPUT_DIR = Path("output")
 
 
 def resolve_master_data(result):
-    # Resolve supplier
+    # Resolve supplier against master data
     result["supplier"]["supplier_id"] = match_supplier(
         result["supplier"]
     )
 
-    # Resolve buyer
+    # Resolve buyer information
     result["buyer"] = resolve_buyer(
         result.get("buyer", {})
     )
 
-    # Resolve payment term
+    # Resolve payment term from invoice and due dates
     result["payment_term_id"] = resolve_payment_term(
         result.get("invoice_date", ""),
         result.get("due_date", "")
     )
 
-    # Resolve PO
+    # Resolve purchase order
     result["po_id"] = resolve_po(
         result.get("po_number", "")
     )
 
-    # Resolve taxes
+    # Resolve tax type code
     supplier_vat = result["supplier"].get("vat_id", "")
     supplier_country = ""
 
@@ -54,7 +54,6 @@ def resolve_master_data(result):
         tax_type = tax.get("tax_type", "")
         tax_rate = tax.get("tax_rate", "")
 
-        # Normalize German VAT wording
         if tax_type.upper() == "MWST":
             tax_type = "VAT"
 
@@ -70,16 +69,22 @@ def resolve_master_data(result):
 
 
 def process_pdf(pdf_path):
+    # Step 1: Ingest the PDF
     document = ingest_pdf(str(pdf_path))
 
+    # Step 2: Extract text and OCR content where required
     extracted = extract_content(document)
 
+    # Step 3: Use the LLM to understand the document
     understood = extract_fields(extracted)
 
+    # Step 4: Normalize the extracted fields
     result = normalize(understood)
 
+    # Step 5: Resolve master data
     result = resolve_master_data(result)
 
+    # Step 6: Validate the normalized invoice
     validation_errors = validate_autodraft(result)
 
     result["validation"] = {
@@ -87,11 +92,83 @@ def process_pdf(pdf_path):
         "errors": validation_errors
     }
 
+    # Step 7: Make the final processing decision
     result["decision"] = make_decision(result)
 
-    result["source_document"] = pdf_path.name
-
     return result
+
+
+def build_output(pdf_path, result):
+    status = result.get("decision", {}).get("status", "")
+
+    # Processing failed before a business decision could be made
+    if status == "PROCESSING_ERROR":
+        return {
+            "file": pdf_path.name,
+            "payables": [],
+            "declined": [],
+            "processing_error": result.get(
+                "processing_error",
+                ""
+            )
+        }
+
+    # Invoice is valid and can move to payable draft
+    if status == "READY_FOR_DRAFT":
+        payable = dict(result)
+
+        payable.pop("decision", None)
+        payable.pop("validation", None)
+
+        return {
+            "file": pdf_path.name,
+            "payables": [payable],
+            "declined": []
+        }
+
+    # Invoice requires review
+    return {
+        "file": pdf_path.name,
+        "payables": [],
+        "declined": [
+            {
+                "doc_type": "UNKNOWN",
+                "reason": "; ".join(
+                    result.get(
+                        "decision",
+                        {}
+                    ).get(
+                        "reasons",
+                        ["Needs review"]
+                    )
+                )
+            }
+        ]
+    }
+
+
+def save_output(pdf_path, output_data):
+    # Make sure the output directory exists
+    OUTPUT_DIR.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    output_file = OUTPUT_DIR / f"{pdf_path.stem}.json"
+
+    with open(
+        output_file,
+        "w",
+        encoding="utf-8"
+    ) as file:
+        json.dump(
+            output_data,
+            file,
+            indent=2,
+            ensure_ascii=False
+        )
+
+    return output_file
 
 
 def process_single(pdf_path):
@@ -99,35 +176,86 @@ def process_single(pdf_path):
     print(f"Processing: {pdf_path.name}")
     print()
 
-    result = process_pdf(pdf_path)
+    try:
+        result = process_pdf(pdf_path)
 
-    print("--- ZYCUS AUTODRAFT ---")
-    print()
-    print(json.dumps(
-        result,
-        indent=2,
-        ensure_ascii=False
-    ))
+        output_data = build_output(
+            pdf_path,
+            result
+        )
 
-    return result
+        output_file = save_output(
+            pdf_path,
+            output_data
+        )
+
+        print()
+        print("RESULT")
+        print()
+
+        print(
+            json.dumps(
+                output_data,
+                indent=2,
+                ensure_ascii=False
+            )
+        )
+
+        print()
+        print(f"Saved: {output_file}")
+
+    except Exception as error:
+        output_data = {
+            "file": pdf_path.name,
+            "payables": [],
+            "declined": [],
+            "processing_error": str(error)
+        }
+
+        output_file = save_output(
+            pdf_path,
+            output_data
+        )
+
+        print()
+        print(
+            f"ERROR: {type(error).__name__}: {error}"
+        )
+
+        print(
+            f"Saved error result: {output_file}"
+        )
 
 
 def process_all():
-    pdf_files = sorted(DOCUMENTS_DIR.glob("*.pdf"))
+    # Find all PDF documents
+    pdf_files = sorted(
+        DOCUMENTS_DIR.glob("*.pdf")
+    )
 
     if not pdf_files:
         print("No PDF documents found.")
         return
 
-    OUTPUT_DIR.mkdir(exist_ok=True)
+    OUTPUT_DIR.mkdir(
+        parents=True,
+        exist_ok=True
+    )
 
-    results = []
+    ready = 0
+    review = 0
+    errors = 0
 
     print()
-    print(f"Found {len(pdf_files)} PDF documents.")
+    print(
+        f"Found {len(pdf_files)} PDF documents."
+    )
     print()
 
-    for index, pdf_path in enumerate(pdf_files, start=1):
+    for index, pdf_path in enumerate(
+        pdf_files,
+        start=1
+    ):
         print(
             f"[{index}/{len(pdf_files)}] "
             f"Processing {pdf_path.name}"
@@ -136,7 +264,15 @@ def process_all():
         try:
             result = process_pdf(pdf_path)
 
-            results.append(result)
+            output_data = build_output(
+                pdf_path,
+                result
+            )
+
+            output_file = save_output(
+                pdf_path,
+                output_data
+            )
 
             status = result.get(
                 "decision",
@@ -146,87 +282,110 @@ def process_all():
                 "UNKNOWN"
             )
 
-            print(f"Status: {status}")
+            if status == "READY_FOR_DRAFT":
+                ready += 1
+
+            elif status == "NEEDS_REVIEW":
+                review += 1
+
+            elif status == "PROCESSING_ERROR":
+                errors += 1
+
+            print(
+                f"Status: {status}"
+            )
+
+            print(
+                f"Saved: {output_file}"
+            )
+
             print()
 
         except Exception as error:
+            errors += 1
+
+            output_data = {
+                "file": pdf_path.name,
+                "payables": [],
+                "declined": [],
+                "processing_error": str(error)
+            }
+
+            output_file = save_output(
+                pdf_path,
+                output_data
+            )
+
             print(
                 f"ERROR: {type(error).__name__}: {error}"
             )
+
+            print(
+                f"Saved: {output_file}"
+            )
+
             print()
 
-            results.append({
-                "source_document": pdf_path.name,
-                "processing_error": str(error),
-                "decision": {
-                    "status": "PROCESSING_ERROR",
-                    "reasons": [
-                        str(error)
-                    ]
-                }
-            })
+    print()
+    print("BATCH SUMMARY")
+    print()
 
-    output_file = OUTPUT_DIR / "batch_results.json"
+    print(
+        f"Total documents: {len(pdf_files)}"
+    )
 
-    with open(
-        output_file,
-        "w",
-        encoding="utf-8"
-    ) as file:
-        json.dump(
-            results,
-            file,
-            indent=2,
-            ensure_ascii=False
-        )
+    print(
+        f"Ready for draft: {ready}"
+    )
 
-    ready = 0
-    review = 0
-    errors = 0
+    print(
+        f"Needs review: {review}"
+    )
 
-    for result in results:
-        status = result.get(
-            "decision",
-            {}
-        ).get(
-            "status",
-            ""
-        )
-
-        if status == "READY_FOR_DRAFT":
-            ready += 1
-        elif status == "NEEDS_REVIEW":
-            review += 1
-        elif status == "PROCESSING_ERROR":
-            errors += 1
+    print(
+        f"Processing errors: {errors}"
+    )
 
     print()
-    print("--- BATCH SUMMARY ---")
-    print()
-    print(f"Total documents: {len(results)}")
-    print(f"Ready for draft: {ready}")
-    print(f"Needs review: {review}")
-    print(f"Processing errors: {errors}")
-    print()
-    print(f"Results saved to: {output_file}")
+    print(
+        f"Output directory: {OUTPUT_DIR}"
+    )
 
 
 def main():
+    # No argument means process the default invoice
     if len(sys.argv) == 1:
         pdf_path = DOCUMENTS_DIR / "INV-01.pdf"
+
+        if not pdf_path.exists():
+            print(
+                f"Default document not found: {pdf_path}"
+            )
+            return
+
         process_single(pdf_path)
         return
 
     argument = sys.argv[1]
 
+    # Process all documents
     if argument == "--all":
         process_all()
         return
 
+    # Process a specific PDF
     pdf_path = Path(argument)
 
     if not pdf_path.exists():
-        print(f"File not found: {pdf_path}")
+        print(
+            f"File not found: {pdf_path}"
+        )
+        return
+
+    if pdf_path.suffix.lower() != ".pdf":
+        print(
+            "Input must be a PDF file."
+        )
         return
 
     process_single(pdf_path)

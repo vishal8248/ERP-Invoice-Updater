@@ -1,0 +1,10 @@
+{
+  "file": "HLD-01.pdf",
+  "payables": [],
+  "declined": [
+    {
+      "doc_type": "UNKNOWN",
+      "reason": "Tax line amounts do not match total_tax_amount"
+    }
+  ]
+}

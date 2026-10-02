@@ -1,0 +1,10 @@
+{
+  "file": "DU-05s.pdf",
+  "payables": [],
+  "declined": [
+    {
+      "doc_type": "UNKNOWN",
+      "reason": "Missing required field: invoice_number; Missing required field: invoice_date; Missing required field: subtotal"
+    }
+  ]
+}

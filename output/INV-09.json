@@ -1,0 +1,10 @@
+{
+  "file": "INV-09.pdf",
+  "payables": [],
+  "declined": [
+    {
+      "doc_type": "UNKNOWN",
+      "reason": "Sum of line item totals does not match subtotal; Tax line amounts do not match total_tax_amount"
+    }
+  ]
+}

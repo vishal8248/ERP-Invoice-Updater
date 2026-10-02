@@ -1,0 +1,6 @@
+{
+  "file": "INV-02.pdf",
+  "payables": [],
+  "declined": [],
+  "processing_error": "'dict' object has no attribute 'replace'"
+}

@@ -1,0 +1,10 @@
+{
+  "file": "HLD-03.pdf",
+  "payables": [],
+  "declined": [
+    {
+      "doc_type": "UNKNOWN",
+      "reason": "Missing required field: currency; Missing supplier name; Line 1: quantity × unit_price does not match total; Subtotal + tax does not match gross total"
+    }
+  ]
+}
