@@ -32,7 +32,7 @@ def resolve_master_data(result):
         result.get("buyer", {})
     )
 
-    # Resolve payment term from invoice and due dates
+    # Resolve payment term
     result["payment_term_id"] = resolve_payment_term(
         result.get("invoice_date", ""),
         result.get("due_date", "")
@@ -43,7 +43,7 @@ def resolve_master_data(result):
         result.get("po_number", "")
     )
 
-    # Resolve tax type code
+    # Resolve tax information
     supplier_vat = result["supplier"].get("vat_id", "")
     supplier_country = ""
 
@@ -69,22 +69,29 @@ def resolve_master_data(result):
 
 
 def process_pdf(pdf_path):
-    # Step 1: Ingest the PDF
+    # Step 1: Ingest PDF
     document = ingest_pdf(str(pdf_path))
 
-    # Step 2: Extract text and OCR content where required
+    # Step 2: Extract text and OCR content
     extracted = extract_content(document)
 
-    # Step 3: Use the LLM to understand the document
-    understood = extract_fields(extracted)
+    # Step 3: Convert extracted pages into one text string
+    document_text = "\n\n".join(
+        page.get("text", "")
+        for page in extracted.get("pages", [])
+        if page.get("text")
+    )
 
-    # Step 4: Normalize the extracted fields
+    # Step 4: Extract structured fields using LLM
+    understood = extract_fields(document_text)
+
+    # Step 5: Normalize extracted data
     result = normalize(understood)
 
-    # Step 5: Resolve master data
+    # Step 6: Resolve master data
     result = resolve_master_data(result)
 
-    # Step 6: Validate the normalized invoice
+    # Step 7: Validate invoice
     validation_errors = validate_autodraft(result)
 
     result["validation"] = {
@@ -92,16 +99,22 @@ def process_pdf(pdf_path):
         "errors": validation_errors
     }
 
-    # Step 7: Make the final processing decision
+    # Step 8: Make final business decision
     result["decision"] = make_decision(result)
 
     return result
 
 
 def build_output(pdf_path, result):
-    status = result.get("decision", {}).get("status", "")
+    status = result.get(
+        "decision",
+        {}
+    ).get(
+        "status",
+        ""
+    )
 
-    # Processing failed before a business decision could be made
+    # Processing error
     if status == "PROCESSING_ERROR":
         return {
             "file": pdf_path.name,
@@ -113,7 +126,7 @@ def build_output(pdf_path, result):
             )
         }
 
-    # Invoice is valid and can move to payable draft
+    # Invoice is ready for payable draft
     if status == "READY_FOR_DRAFT":
         payable = dict(result)
 
@@ -148,7 +161,7 @@ def build_output(pdf_path, result):
 
 
 def save_output(pdf_path, output_data):
-    # Make sure the output directory exists
+    # Create output directory if required
     OUTPUT_DIR.mkdir(
         parents=True,
         exist_ok=True
@@ -284,10 +297,8 @@ def process_all():
 
             if status == "READY_FOR_DRAFT":
                 ready += 1
-
             elif status == "NEEDS_REVIEW":
                 review += 1
-
             elif status == "PROCESSING_ERROR":
                 errors += 1
 
@@ -353,7 +364,7 @@ def process_all():
 
 
 def main():
-    # No argument means process the default invoice
+    # No argument means process default invoice
     if len(sys.argv) == 1:
         pdf_path = DOCUMENTS_DIR / "INV-01.pdf"
 
@@ -373,7 +384,7 @@ def main():
         process_all()
         return
 
-    # Process a specific PDF
+    # Process specific PDF
     pdf_path = Path(argument)
 
     if not pdf_path.exists():

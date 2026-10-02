@@ -1,6 +1,10 @@
 {
   "file": "INV-02.pdf",
   "payables": [],
-  "declined": [],
-  "processing_error": "'dict' object has no attribute 'replace'"
+  "declined": [
+    {
+      "doc_type": "UNKNOWN",
+      "reason": "Sum of line item totals does not match subtotal; Subtotal + tax does not match gross total"
+    }
+  ]
 }
