@@ -1,0 +1,3093 @@
+[
+  {
+    "source_document": "DU-02.pdf",
+    "processing_error": "Error code: 413 - {'error': {'message': 'Request too large for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Requested 12891, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "decision": {
+      "status": "PROCESSING_ERROR",
+      "reasons": [
+        "Error code: 413 - {'error': {'message': 'Request too large for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Requested 12891, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      ]
+    }
+  },
+  {
+    "source_document": "DU-03.pdf",
+    "processing_error": "Error code: 413 - {'error': {'message': 'Request too large for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Requested 10394, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "decision": {
+      "status": "PROCESSING_ERROR",
+      "reasons": [
+        "Error code: 413 - {'error': {'message': 'Request too large for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Requested 10394, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      ]
+    }
+  },
+  {
+    "invoice_number": "7363916",
+    "invoice_date": "2026-06-30",
+    "due_date": "2026-09-28",
+    "invoice_type": "INVOICE",
+    "currency": "SGD",
+    "supplier": {
+      "name": "Vantek Asia Pie Lto",
+      "supplier_id": "",
+      "address": "#03-66/67/68/69 Singapore 737664",
+      "vat_id": "207490313H"
+    },
+    "buyer": {
+      "company_code": "BOLTGROUP",
+      "business_unit_code": "EE001",
+      "location_code": "LOC_EE_001"
+    },
+    "payment_term_id": "Net_90",
+    "po_number": "3057199",
+    "po_id": "",
+    "gross_total": "771.66",
+    "subtotal": "771.66",
+    "total_tax_amount": "",
+    "discount_amount": "",
+    "freight_charges": "",
+    "insurance_charges": "",
+    "extra_charges": "",
+    "excise_duties": "",
+    "taxes": [],
+    "line_items": [
+      {
+        "description": "HSS (N) H2940 DKC",
+        "item_type": "SERVICE",
+        "uom": "PC",
+        "quantity": "100",
+        "unit_price": "7.7166",
+        "total": "771.66",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      }
+    ],
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "decision": {
+      "status": "NEEDS_REVIEW",
+      "reasons": [
+        "Supplier not found in master data"
+      ]
+    },
+    "source_document": "DU-05.pdf"
+  },
+  {
+    "invoice_number": "",
+    "invoice_date": "",
+    "due_date": "",
+    "invoice_type": "INVOICE",
+    "currency": "SGD",
+    "supplier": {
+      "name": "Vantek Pte Ltd.",
+      "supplier_id": "",
+      "address": "Mat Rold 7, #03-66/67/68/69, Singapore 737664",
+      "vat_id": ""
+    },
+    "buyer": {
+      "company_code": "BOLTGROUP",
+      "business_unit_code": "EE001",
+      "location_code": "LOC_EE_001"
+    },
+    "payment_term_id": "",
+    "po_number": "",
+    "po_id": "",
+    "gross_total": "52,542.97",
+    "subtotal": "",
+    "total_tax_amount": "",
+    "discount_amount": "",
+    "freight_charges": "",
+    "insurance_charges": "",
+    "extra_charges": "",
+    "excise_duties": "",
+    "taxes": [],
+    "line_items": [
+      {
+        "description": "4111401 FWSA_10950635_HSS (N1) H3550 SLV",
+        "item_type": "SERVICE",
+        "uom": "PC",
+        "quantity": "100",
+        "unit_price": "",
+        "total": "",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "4122467 FWSA_10980649_FRAME COVER H3820 (CG)BLK",
+        "item_type": "SERVICE",
+        "uom": "PC",
+        "quantity": "7,000",
+        "unit_price": "",
+        "total": "",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "4122469 FWSA_21017686_FRAME MAIN H3820 (C6) BLK",
+        "item_type": "SERVICE",
+        "uom": "PC",
+        "quantity": "500",
+        "unit_price": "",
+        "total": "",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "4103236 FWSA_10956542_HSS (N) H3552 DGT",
+        "item_type": "SERVICE",
+        "uom": "PC",
+        "quantity": "100",
+        "unit_price": "",
+        "total": "",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "4103165 FWSA_10950632_HSS (N) H3550 GNT",
+        "item_type": "SERVICE",
+        "uom": "PC",
+        "quantity": "100",
+        "unit_price": "",
+        "total": "",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "4111404 FWSA_10956547_HSS (N1) H3552 SB",
+        "item_type": "SERVICE",
+        "uom": "PC",
+        "quantity": "100",
+        "unit_price": "",
+        "total": "",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "4110072 FWSA_10974232_HSS (N) H3690 DBR",
+        "item_type": "SERVICE",
+        "uom": "PC",
+        "quantity": "400",
+        "unit_price": "",
+        "total": "",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "4130030 FWSA_10977817_HSS (N) H3640 DBR MDF2",
+        "item_type": "SERVICE",
+        "uom": "PC",
+        "quantity": "100",
+        "unit_price": "",
+        "total": "",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "4107945 FWSA_10944435_HSS (N) H2940 GNT",
+        "item_type": "SERVICE",
+        "uom": "PC",
+        "quantity": "100",
+        "unit_price": "",
+        "total": "",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "4103162 FWSA_10950627_HSS (N) H3550 BLK",
+        "item_type": "SERVICE",
+        "uom": "PC",
+        "quantity": "100",
+        "unit_price": "",
+        "total": "",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "4122469 FWSA_21017686_FRAME MAIN H3820 (C6) BLK",
+        "item_type": "SERVICE",
+        "uom": "PC",
+        "quantity": "500",
+        "unit_price": "",
+        "total": "",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "4141982 F:WSA_21043685_HSS (C6) H3994 SLV",
+        "item_type": "SERVICE",
+        "uom": "PC",
+        "quantity": "100",
+        "unit_price": "",
+        "total": "",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "4146090 FWSA_21044210_HSS (C6) H3942 BG",
+        "item_type": "SERVICE",
+        "uom": "PC",
+        "quantity": "200",
+        "unit_price": "",
+        "total": "",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "4138891 FWSA_21038247_HSS (C6) H3990 PRLP",
+        "item_type": "SERVICE",
+        "uom": "PC",
+        "quantity": "100",
+        "unit_price": "",
+        "total": "",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "4108044 FWSA_10944450_HSS (N) H2940 DKC",
+        "item_type": "SERVICE",
+        "uom": "PC",
+        "quantity": "100",
+        "unit_price": "",
+        "total": "",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "4144895 FWSA_21044711_HSS (C6) H3992 BLK",
+        "item_type": "SERVICE",
+        "uom": "PC",
+        "quantity": "200",
+        "unit_price": "",
+        "total": "",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      }
+    ],
+    "validation": {
+      "valid": false,
+      "errors": [
+        "Missing required field: invoice_number",
+        "Missing required field: invoice_date",
+        "Missing required field: subtotal"
+      ]
+    },
+    "decision": {
+      "status": "NEEDS_REVIEW",
+      "reasons": [
+        "Missing required field: invoice_number",
+        "Missing required field: invoice_date",
+        "Missing required field: subtotal"
+      ]
+    },
+    "source_document": "DU-05s.pdf"
+  },
+  {
+    "invoice_number": "FN 05/80906935",
+    "invoice_date": "2026-06-15",
+    "due_date": "2026-07-16",
+    "invoice_type": "INVOICE",
+    "currency": "EUR",
+    "supplier": {
+      "name": "Blackpine Supply S.A",
+      "supplier_id": "",
+      "address": "Qta da Mendanha, OTAPARK,, Fracao AN, 2580-490 Carregado",
+      "vat_id": "785255159"
+    },
+    "buyer": {
+      "company_code": "BOLTGROUP",
+      "business_unit_code": "EE001",
+      "location_code": "LOC_EE_001"
+    },
+    "payment_term_id": "",
+    "po_number": "80120853",
+    "po_id": "",
+    "gross_total": "153.58",
+    "subtotal": "138.20",
+    "total_tax_amount": "15.38",
+    "discount_amount": "",
+    "freight_charges": "",
+    "insurance_charges": "",
+    "extra_charges": "",
+    "excise_duties": "",
+    "taxes": [
+      {
+        "tax_type": "IVA",
+        "tax_name": "Incidencia",
+        "tax_rate": "23.00%",
+        "tax_amount": "9.59",
+        "tax_type_code": "PT_230_IVA"
+      },
+      {
+        "tax_type": "IVA",
+        "tax_name": "Incidencia",
+        "tax_rate": "6.00%",
+        "tax_amount": "5.79",
+        "tax_type_code": "PT_060_IVA"
+      }
+    ],
+    "line_items": [
+      {
+        "description": "Empanadilha Atum Cozida (S0u)",
+        "item_type": "SERVICE",
+        "uom": "",
+        "quantity": "1",
+        "unit_price": "41.68",
+        "total": "41.68",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Pao Burger Brioch LeBrio14px4u",
+        "item_type": "SERVICE",
+        "uom": "",
+        "quantity": "1",
+        "unit_price": "28.43",
+        "total": "28.43",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Chapata Cristallino 28px2u",
+        "item_type": "SERVICE",
+        "uom": "",
+        "quantity": "1",
+        "unit_price": "25.94",
+        "total": "25.94",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Pao Maestra Classica 7u",
+        "item_type": "SERVICE",
+        "uom": "",
+        "quantity": "2",
+        "unit_price": "13.43",
+        "total": "26.86",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Pao Maestra Cereais Tu",
+        "item_type": "SERVICE",
+        "uom": "",
+        "quantity": "1",
+        "unit_price": "15.29",
+        "total": "15.29",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      }
+    ],
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "decision": {
+      "status": "NEEDS_REVIEW",
+      "reasons": [
+        "Supplier not found in master data"
+      ]
+    },
+    "source_document": "DU-06.pdf"
+  },
+  {
+    "source_document": "DU-08.pdf",
+    "processing_error": "Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1666. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "decision": {
+      "status": "PROCESSING_ERROR",
+      "reasons": [
+        "Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1666. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      ]
+    }
+  },
+  {
+    "invoice_number": "",
+    "invoice_date": "",
+    "due_date": "",
+    "invoice_type": "INVOICE",
+    "currency": "USD",
+    "supplier": {
+      "name": "",
+      "supplier_id": "",
+      "address": "",
+      "vat_id": ""
+    },
+    "buyer": {
+      "company_code": "BOLTGROUP",
+      "business_unit_code": "EE001",
+      "location_code": "LOC_EE_001"
+    },
+    "payment_term_id": "",
+    "po_number": "",
+    "po_id": "",
+    "gross_total": "1995.00",
+    "subtotal": "",
+    "total_tax_amount": "",
+    "discount_amount": "",
+    "freight_charges": "",
+    "insurance_charges": "",
+    "extra_charges": "",
+    "excise_duties": "",
+    "taxes": [],
+    "line_items": [],
+    "validation": {
+      "valid": false,
+      "errors": [
+        "Missing required field: invoice_number",
+        "Missing required field: invoice_date",
+        "Missing required field: subtotal",
+        "Missing supplier name"
+      ]
+    },
+    "decision": {
+      "status": "NEEDS_REVIEW",
+      "reasons": [
+        "Missing required field: invoice_number",
+        "Missing required field: invoice_date",
+        "Missing required field: subtotal",
+        "Missing supplier name"
+      ]
+    },
+    "source_document": "DU-09.pdf"
+  },
+  {
+    "invoice_number": "0394289238",
+    "invoice_date": "2026-04-15",
+    "due_date": "",
+    "invoice_type": "CREDIT NOTE",
+    "currency": "GBP",
+    "supplier": {
+      "name": "Northwind Services UK Limited",
+      "supplier_id": "",
+      "address": "Jalan Ampang 207\n211 Old St\nLondon ECIV INR\nUNITED KINGDOM",
+      "vat_id": "GB726874417"
+    },
+    "buyer": {
+      "company_code": "BOLTGROUP",
+      "business_unit_code": "EE001",
+      "location_code": "LOC_EE_001"
+    },
+    "payment_term_id": "",
+    "po_number": "",
+    "po_id": "",
+    "gross_total": "5076.17",
+    "subtotal": "4230.14",
+    "total_tax_amount": "846.03",
+    "discount_amount": "",
+    "freight_charges": "",
+    "insurance_charges": "",
+    "extra_charges": "",
+    "excise_duties": "",
+    "taxes": [
+      {
+        "tax_type": "VAT",
+        "tax_name": "VAT",
+        "tax_rate": "20",
+        "tax_amount": "846.03",
+        "tax_type_code": "GB_200_VAT"
+      }
+    ],
+    "line_items": [
+      {
+        "description": "Logitech Tap Scheduler Touch Controller",
+        "item_type": "SERVICE",
+        "uom": "",
+        "quantity": "",
+        "unit_price": "457.24",
+        "total": "2743.44",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Logitech Tap Touch Controller Catse Kit",
+        "item_type": "SERVICE",
+        "uom": "",
+        "quantity": "",
+        "unit_price": "743.35",
+        "total": "1486.70",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      }
+    ],
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "decision": {
+      "status": "NEEDS_REVIEW",
+      "reasons": [
+        "Supplier not found in master data"
+      ]
+    },
+    "source_document": "DU-10.pdf"
+  },
+  {
+    "source_document": "DU-11.pdf",
+    "processing_error": "Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1666. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "decision": {
+      "status": "PROCESSING_ERROR",
+      "reasons": [
+        "Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1666. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      ]
+    }
+  },
+  {
+    "source_document": "HLD-01.pdf",
+    "processing_error": "Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1666. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "decision": {
+      "status": "PROCESSING_ERROR",
+      "reasons": [
+        "Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1666. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      ]
+    }
+  },
+  {
+    "source_document": "HLD-03.pdf",
+    "processing_error": "Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1666. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "decision": {
+      "status": "PROCESSING_ERROR",
+      "reasons": [
+        "Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1666. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      ]
+    }
+  },
+  {
+    "source_document": "HLD-05.pdf",
+    "processing_error": "Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1666. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "decision": {
+      "status": "PROCESSING_ERROR",
+      "reasons": [
+        "Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1666. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      ]
+    }
+  },
+  {
+    "invoice_number": "162547",
+    "invoice_date": "2026-05-19",
+    "due_date": "",
+    "invoice_type": "INVOICE",
+    "currency": "R",
+    "supplier": {
+      "name": "Cloverdale Pariners CC",
+      "supplier_id": "",
+      "address": "PO Box 2505\nMarkel Road 73\nRua do Oura 138\n4300",
+      "vat_id": "2731114415"
+    },
+    "buyer": {
+      "company_code": "BOLTGROUP",
+      "business_unit_code": "EE001",
+      "location_code": "LOC_EE_001"
+    },
+    "payment_term_id": "",
+    "po_number": "",
+    "po_id": "",
+    "gross_total": "148941.47",
+    "subtotal": "129514.32",
+    "total_tax_amount": "19427.15",
+    "discount_amount": "0.00",
+    "freight_charges": "",
+    "insurance_charges": "",
+    "extra_charges": "",
+    "excise_duties": "",
+    "taxes": [
+      {
+        "tax_type": "Tax",
+        "tax_name": "Tax",
+        "tax_rate": "",
+        "tax_amount": "19427.15",
+        "tax_type_code": ""
+      }
+    ],
+    "line_items": [
+      {
+        "description": "Hall's Smooth Fruit Punch Ilt M 337521",
+        "item_type": "SERVICE",
+        "uom": "1000",
+        "quantity": "468.8",
+        "unit_price": "276.74",
+        "total": "129514.32",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      }
+    ],
+    "validation": {
+      "valid": false,
+      "errors": [
+        "Line 1: quantity × unit_price does not match total"
+      ]
+    },
+    "decision": {
+      "status": "NEEDS_REVIEW",
+      "reasons": [
+        "Line 1: quantity × unit_price does not match total"
+      ]
+    },
+    "source_document": "HLD-08.pdf"
+  },
+  {
+    "invoice_number": "27044945",
+    "invoice_date": "2026-05-07",
+    "due_date": "2026-06-04",
+    "invoice_type": "INVOICE",
+    "currency": "EUR",
+    "supplier": {
+      "name": "High Steel 30",
+      "supplier_id": "",
+      "address": "75310 Harju maakond",
+      "vat_id": "8788768"
+    },
+    "buyer": {
+      "company_code": "BOLTGROUP",
+      "business_unit_code": "EE001",
+      "location_code": "LOC_EE_001"
+    },
+    "payment_term_id": "",
+    "po_number": "",
+    "po_id": "",
+    "gross_total": "254.52",
+    "subtotal": "223.98",
+    "total_tax_amount": "30.54",
+    "discount_amount": "",
+    "freight_charges": "157.62",
+    "insurance_charges": "",
+    "extra_charges": "66.36",
+    "excise_duties": "",
+    "taxes": [
+      {
+        "tax_type": "VAT",
+        "tax_name": "KM",
+        "tax_rate": "24.00%",
+        "tax_amount": "30.54",
+        "tax_type_code": "EST_240_VAT"
+      },
+      {
+        "tax_type": "VAT",
+        "tax_name": "KM",
+        "tax_rate": "0.00%",
+        "tax_amount": "0.00",
+        "tax_type_code": ""
+      }
+    ],
+    "line_items": [
+      {
+        "description": "STK-EEC03-26-00182 05-05-26 WAW; OSL",
+        "item_type": "SERVICE",
+        "uom": "Kg",
+        "quantity": "4.00",
+        "unit_price": "65.26",
+        "total": "96.73",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "STK-EEC03-26-00158 22-04-26 WAW; AmS;",
+        "item_type": "SERVICE",
+        "uom": "Kg",
+        "quantity": "17.00",
+        "unit_price": "35.41",
+        "total": "60.77",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "STK-EEC03-26-00180 30-04-26 ZPE, TLL",
+        "item_type": "SERVICE",
+        "uom": "Kg",
+        "quantity": "4.00",
+        "unit_price": "25.18",
+        "total": "42.89",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "StK-EEOOJ-26-00187 05-05-26 VNO; TLL",
+        "item_type": "SERVICE",
+        "uom": "Kg",
+        "quantity": "17.00",
+        "unit_price": "31.77",
+        "total": "54.12",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "UMARDAMINE",
+        "item_type": "SERVICE",
+        "uom": "",
+        "quantity": "0.01",
+        "unit_price": "0.01",
+        "total": "0.01",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      }
+    ],
+    "validation": {
+      "valid": false,
+      "errors": [
+        "Line 1: quantity × unit_price does not match total",
+        "Line 2: quantity × unit_price does not match total",
+        "Line 3: quantity × unit_price does not match total",
+        "Line 4: quantity × unit_price does not match total",
+        "Sum of line item totals does not match subtotal"
+      ]
+    },
+    "decision": {
+      "status": "NEEDS_REVIEW",
+      "reasons": [
+        "Line 1: quantity × unit_price does not match total",
+        "Line 2: quantity × unit_price does not match total",
+        "Line 3: quantity × unit_price does not match total",
+        "Line 4: quantity × unit_price does not match total",
+        "Sum of line item totals does not match subtotal"
+      ]
+    },
+    "source_document": "HLD-10.pdf"
+  },
+  {
+    "invoice_number": "852566",
+    "invoice_date": "2026-02-02",
+    "due_date": "2026-02-12",
+    "invoice_type": "INVOICE",
+    "currency": "EUR",
+    "supplier": {
+      "name": "Northwind Operations OU",
+      "supplier_id": "",
+      "address": "",
+      "vat_id": "EE398766194"
+    },
+    "buyer": {
+      "company_code": "BOLTGROUP",
+      "business_unit_code": "EE001",
+      "location_code": "LOC_EE_001"
+    },
+    "payment_term_id": "Net_10",
+    "po_number": "",
+    "po_id": "",
+    "gross_total": "438.00",
+    "subtotal": "438.00",
+    "total_tax_amount": "0.00",
+    "discount_amount": "",
+    "freight_charges": "",
+    "insurance_charges": "",
+    "extra_charges": "",
+    "excise_duties": "",
+    "taxes": [
+      {
+        "tax_type": "VAT",
+        "tax_name": "MwSt",
+        "tax_rate": "0",
+        "tax_amount": "0.00",
+        "tax_type_code": "EST_000_VAT"
+      }
+    ],
+    "line_items": [
+      {
+        "description": "Projektmanagement Nachberechnung aus November",
+        "item_type": "SERVICE",
+        "uom": "Std.",
+        "quantity": "4",
+        "unit_price": "73.00",
+        "total": "292.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Projektmanagement Nachberechnung aus Dezember",
+        "item_type": "SERVICE",
+        "uom": "Std.",
+        "quantity": "2",
+        "unit_price": "73.00",
+        "total": "146.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      }
+    ],
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "decision": {
+      "status": "NEEDS_REVIEW",
+      "reasons": [
+        "Supplier not found in master data"
+      ]
+    },
+    "source_document": "INV-01.pdf"
+  },
+  {
+    "invoice_number": "9972-907",
+    "invoice_date": "2026-03-18",
+    "due_date": "2026-04-01",
+    "invoice_type": "INVOICE",
+    "currency": "EUR",
+    "supplier": {
+      "name": "Meridian Logistics OU",
+      "supplier_id": "",
+      "address": "High Street 4, Tartumaa 50703",
+      "vat_id": ""
+    },
+    "buyer": {
+      "company_code": "BOLTGROUP",
+      "business_unit_code": "EE001",
+      "location_code": "LOC_EE_001"
+    },
+    "payment_term_id": "Net_14",
+    "po_number": "2287",
+    "po_id": "",
+    "gross_total": "608.23",
+    "subtotal": "490.51",
+    "total_tax_amount": "117.72",
+    "discount_amount": "48.09",
+    "freight_charges": "50.00",
+    "insurance_charges": "",
+    "extra_charges": "",
+    "excise_duties": "",
+    "taxes": [
+      {
+        "tax_type": "VAT",
+        "tax_name": "Kaibemaks",
+        "tax_rate": "24",
+        "tax_amount": "117.72",
+        "tax_type_code": "EST_240_VAT"
+      }
+    ],
+    "line_items": [
+      {
+        "description": "Led Bar FOS Luminus BAR",
+        "item_type": "SERVICE",
+        "uom": "24 tundi",
+        "quantity": "9",
+        "unit_price": "6.00",
+        "total": "54.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Meremiin ADJ Starburst",
+        "item_type": "SERVICE",
+        "uom": "24 tundi",
+        "quantity": "1",
+        "unit_price": "10.00",
+        "total": "10.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Pioneer CDJ-3000",
+        "item_type": "SERVICE",
+        "uom": "24 tundi",
+        "quantity": "2",
+        "unit_price": "45.00",
+        "total": "90.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Pioneer DJM-900 NXS2 mixer",
+        "item_type": "SERVICE",
+        "uom": "24 tundi",
+        "quantity": "1",
+        "unit_price": "45.00",
+        "total": "45.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "DJ laud 2m x 0,Sm h-Im",
+        "item_type": "SERVICE",
+        "uom": "paev",
+        "quantity": "1",
+        "unit_price": "18.00",
+        "total": "18.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Kaasas must seelik",
+        "item_type": "SERVICE",
+        "uom": "",
+        "quantity": "1",
+        "unit_price": "",
+        "total": "",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Aktiivkolar Veritas 8000 komplekt",
+        "item_type": "SERVICE",
+        "uom": "24 tundi",
+        "quantity": "1",
+        "unit_price": "103.60",
+        "total": "103.60",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Aktiivkolar NOVA Veritas 12",
+        "item_type": "SERVICE",
+        "uom": "24 tundi",
+        "quantity": "2",
+        "unit_price": "20.00",
+        "total": "40.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Aktiivsubwoofer Nova Veritas 18S",
+        "item_type": "SERVICE",
+        "uom": "24 tundi",
+        "quantity": "1",
+        "unit_price": "28.00",
+        "total": "28.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Toitejuhe",
+        "item_type": "SERVICE",
+        "uom": "24 tundi",
+        "quantity": "2",
+        "unit_price": "0.10",
+        "total": "0.20",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Kolari statiiv K&M ring lock vahepost (pikk)",
+        "item_type": "SERVICE",
+        "uom": "24 tundi",
+        "quantity": "2",
+        "unit_price": "3.60",
+        "total": "7.20",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "XLR kaabel 1Om",
+        "item_type": "SERVICE",
+        "uom": "24 tundi",
+        "quantity": "2",
+        "unit_price": "0.00",
+        "total": "0.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "XLR kaabel 3m",
+        "item_type": "SERVICE",
+        "uom": "24 tundi",
+        "quantity": "2",
+        "unit_price": "0.00",
+        "total": "0.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Pikendusjuhe Sm",
+        "item_type": "SERVICE",
+        "uom": "24 tundi",
+        "quantity": "1",
+        "unit_price": "0.00",
+        "total": "0.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Linnasisene transport",
+        "item_type": "SERVICE",
+        "uom": "Fikseeritud",
+        "quantity": "2",
+        "unit_price": "50.00",
+        "total": "50.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Tehnik",
+        "item_type": "SERVICE",
+        "uom": "3 tundi",
+        "quantity": "2",
+        "unit_price": "84.00",
+        "total": "168.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      }
+    ],
+    "validation": {
+      "valid": false,
+      "errors": [
+        "Line 15: quantity × unit_price does not match total",
+        "Sum of line item totals does not match subtotal"
+      ]
+    },
+    "decision": {
+      "status": "NEEDS_REVIEW",
+      "reasons": [
+        "Line 15: quantity × unit_price does not match total",
+        "Sum of line item totals does not match subtotal"
+      ]
+    },
+    "source_document": "INV-02.pdf"
+  },
+  {
+    "invoice_number": "INV-75162461",
+    "invoice_date": "2025-05-25",
+    "due_date": "2025-06-08",
+    "invoice_type": "INVOICE",
+    "currency": "ZAR",
+    "supplier": {
+      "name": "Cloverdale Print Ltd",
+      "supplier_id": "",
+      "address": "Bahnhofstrasse 9",
+      "vat_id": "3590736231"
+    },
+    "buyer": {
+      "company_code": "BOLTGROUP",
+      "business_unit_code": "EE001",
+      "location_code": "LOC_EE_001"
+    },
+    "payment_term_id": "Net_14",
+    "po_number": "PO-ZA218-81-057014",
+    "po_id": "",
+    "gross_total": "8550.00",
+    "subtotal": "7434.78",
+    "total_tax_amount": "1115.22",
+    "discount_amount": "",
+    "freight_charges": "",
+    "insurance_charges": "",
+    "extra_charges": "",
+    "excise_duties": "",
+    "taxes": [
+      {
+        "tax_type": "VAT",
+        "tax_name": "VAT",
+        "tax_rate": "15%",
+        "tax_amount": "1115.22",
+        "tax_type_code": ""
+      }
+    ],
+    "line_items": [
+      {
+        "description": "Contract Office cleaning Contract",
+        "item_type": "SERVICE",
+        "uom": "",
+        "quantity": "1.00",
+        "unit_price": "7434.78",
+        "total": "7434.78",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      }
+    ],
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "decision": {
+      "status": "NEEDS_REVIEW",
+      "reasons": [
+        "Supplier not found in master data",
+        "Tax code not found in master data"
+      ]
+    },
+    "source_document": "INV-03.pdf"
+  },
+  {
+    "invoice_number": "INV7097292303",
+    "invoice_date": "2025-04-30",
+    "due_date": "2025-05-31",
+    "invoice_type": "TAX INVOICE",
+    "currency": "ZAR",
+    "supplier": {
+      "name": "Larkspur Distribution Meridian Print",
+      "supplier_id": "",
+      "address": "Gartenweg 173, F04, Kiepersol House, Bahnhofstrasse 300, Unit 7, Block B, Darrenwood, Gauteng, 2195, South Africa",
+      "vat_id": "9446639440"
+    },
+    "buyer": {
+      "company_code": "BOLTGROUP",
+      "business_unit_code": "EE001",
+      "location_code": "LOC_EE_001"
+    },
+    "payment_term_id": "",
+    "po_number": "",
+    "po_id": "",
+    "gross_total": "19730.55",
+    "subtotal": "17157.00",
+    "total_tax_amount": "2573.55",
+    "discount_amount": "13110.00",
+    "freight_charges": "",
+    "insurance_charges": "",
+    "extra_charges": "",
+    "excise_duties": "",
+    "taxes": [
+      {
+        "tax_type": "VAT",
+        "tax_name": "VAT",
+        "tax_rate": "15%",
+        "tax_amount": "2573.55",
+        "tax_type_code": ""
+      }
+    ],
+    "line_items": [
+      {
+        "description": "Standard Criminal Verification",
+        "item_type": "SERVICE",
+        "uom": "",
+        "quantity": "133.00",
+        "unit_price": "129.00",
+        "total": "17157.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      }
+    ],
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "decision": {
+      "status": "NEEDS_REVIEW",
+      "reasons": [
+        "Supplier not found in master data",
+        "Tax code not found in master data"
+      ]
+    },
+    "source_document": "INV-04.pdf"
+  },
+  {
+    "source_document": "INV-06.pdf",
+    "processing_error": "Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1566. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "decision": {
+      "status": "PROCESSING_ERROR",
+      "reasons": [
+        "Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1566. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      ]
+    }
+  },
+  {
+    "invoice_number": "INV7097292303",
+    "invoice_date": "2025-04-30",
+    "due_date": "2025-05-31",
+    "invoice_type": "TAX INVOICE",
+    "currency": "ZAR",
+    "supplier": {
+      "name": "Larkspur Distribution Meridian Print",
+      "supplier_id": "",
+      "address": "Gartenweg 173\nF04, Kiepersol House\nM5 Office Park\nBahnhofstrasse 300\nUnit 7 , Block B\nDarrenwood\nGauteng\n2195\nSouth Africa",
+      "vat_id": "9446639440"
+    },
+    "buyer": {
+      "company_code": "BOLTGROUP",
+      "business_unit_code": "EE001",
+      "location_code": "LOC_EE_001"
+    },
+    "payment_term_id": "",
+    "po_number": "",
+    "po_id": "",
+    "gross_total": "19,730.55",
+    "subtotal": "17,157.00",
+    "total_tax_amount": "2,573.55",
+    "discount_amount": "13,110.00",
+    "freight_charges": "",
+    "insurance_charges": "",
+    "extra_charges": "",
+    "excise_duties": "",
+    "taxes": [
+      {
+        "tax_type": "VAT",
+        "tax_name": "VAT",
+        "tax_rate": "15%",
+        "tax_amount": "2,573.55",
+        "tax_type_code": ""
+      }
+    ],
+    "line_items": [
+      {
+        "description": "Standard Criminal Verification",
+        "item_type": "SERVICE",
+        "uom": "",
+        "quantity": "133.00",
+        "unit_price": "129.00",
+        "total": "17,157.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      }
+    ],
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "decision": {
+      "status": "NEEDS_REVIEW",
+      "reasons": [
+        "Supplier not found in master data",
+        "Tax code not found in master data"
+      ]
+    },
+    "source_document": "INV-07.pdf"
+  },
+  {
+    "source_document": "INV-09.pdf",
+    "processing_error": "Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1566. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "decision": {
+      "status": "PROCESSING_ERROR",
+      "reasons": [
+        "Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1566. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      ]
+    }
+  },
+  {
+    "invoice_number": "18533",
+    "invoice_date": "2026-03-25",
+    "due_date": "2026-04-24",
+    "invoice_type": "INVOICE",
+    "currency": "",
+    "supplier": {
+      "name": "Larkspur Print OU",
+      "supplier_id": "",
+      "address": "Jalan Ampang 60, Tallinn, Harju maakond, 10412",
+      "vat_id": "EE755780626"
+    },
+    "buyer": {
+      "company_code": "BOLTGROUP",
+      "business_unit_code": "EE001",
+      "location_code": "LOC_EE_001"
+    },
+    "payment_term_id": "Net_30",
+    "po_number": "",
+    "po_id": "",
+    "gross_total": "594.30",
+    "subtotal": "479.27",
+    "total_tax_amount": "115.03",
+    "discount_amount": "",
+    "freight_charges": "",
+    "insurance_charges": "",
+    "extra_charges": "",
+    "excise_duties": "",
+    "taxes": [
+      {
+        "tax_type": "Kiibemaks",
+        "tax_name": "Kiibemaks",
+        "tax_rate": "249",
+        "tax_amount": "115.03",
+        "tax_type_code": ""
+      }
+    ],
+    "line_items": [
+      {
+        "description": "17/03 Toitlustus",
+        "item_type": "SERVICE",
+        "uom": "kord",
+        "quantity": "1",
+        "unit_price": "479.28",
+        "total": "479.28",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Umardus",
+        "item_type": "SERVICE",
+        "uom": "",
+        "quantity": "",
+        "unit_price": "",
+        "total": "-0.01",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      }
+    ],
+    "validation": {
+      "valid": false,
+      "errors": [
+        "Missing required field: currency"
+      ]
+    },
+    "decision": {
+      "status": "NEEDS_REVIEW",
+      "reasons": [
+        "Missing required field: currency"
+      ]
+    },
+    "source_document": "INV-10.pdf"
+  },
+  {
+    "source_document": "INV-11.pdf",
+    "processing_error": "Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1566. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "decision": {
+      "status": "PROCESSING_ERROR",
+      "reasons": [
+        "Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1566. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      ]
+    }
+  },
+  {
+    "source_document": "INV-13.pdf",
+    "processing_error": "Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1566. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "decision": {
+      "status": "PROCESSING_ERROR",
+      "reasons": [
+        "Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1566. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      ]
+    }
+  },
+  {
+    "invoice_number": "INV-1587",
+    "invoice_date": "2026-05-01",
+    "due_date": "2026-05-31",
+    "invoice_type": "INVOICE",
+    "currency": "GBP",
+    "supplier": {
+      "name": "Silverbrook Media Limited",
+      "supplier_id": "",
+      "address": "Znd Floor, Parnu mnt 117, Parnu Mni 26, London; Middlesex; NI 9RY; United Kingdom",
+      "vat_id": "474927490"
+    },
+    "buyer": {
+      "company_code": "BOLTGROUP",
+      "business_unit_code": "EE001",
+      "location_code": "LOC_EE_001"
+    },
+    "payment_term_id": "Net_30",
+    "po_number": "",
+    "po_id": "",
+    "gross_total": "29253.72",
+    "subtotal": "26042.68",
+    "total_tax_amount": "3211.04",
+    "discount_amount": "",
+    "freight_charges": "",
+    "insurance_charges": "",
+    "extra_charges": "",
+    "excise_duties": "",
+    "taxes": [
+      {
+        "tax_type": "VAT",
+        "tax_name": "VAT 20%",
+        "tax_rate": "20%",
+        "tax_amount": "3211.04",
+        "tax_type_code": "GB_200_VAT"
+      }
+    ],
+    "line_items": [
+      {
+        "description": "Management Fee for June 2026",
+        "item_type": "SERVICE",
+        "uom": "",
+        "quantity": "1.00",
+        "unit_price": "14620.18",
+        "total": "14620.18",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Business Rates for June 2026",
+        "item_type": "SERVICE",
+        "uom": "",
+        "quantity": "1.00",
+        "unit_price": "9987.50",
+        "total": "9987.50",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Utilities for June 2026",
+        "item_type": "SERVICE",
+        "uom": "",
+        "quantity": "1.00",
+        "unit_price": "1435.00",
+        "total": "1435.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      }
+    ],
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "decision": {
+      "status": "NEEDS_REVIEW",
+      "reasons": [
+        "Supplier not found in master data"
+      ]
+    },
+    "source_document": "INV-14.pdf"
+  },
+  {
+    "invoice_number": "INV-8935",
+    "invoice_date": "2026-04-01",
+    "due_date": "2026-04-30",
+    "invoice_type": "INVOICE",
+    "currency": "GBP",
+    "supplier": {
+      "name": "Silverbrook Media Limited",
+      "supplier_id": "",
+      "address": "Znd Floor, Parnu mnt 117, Parnu Mni 26, London, Middlesex, NI 9RY, United Kingdom",
+      "vat_id": "474927490"
+    },
+    "buyer": {
+      "company_code": "BOLTGROUP",
+      "business_unit_code": "EE001",
+      "location_code": "LOC_EE_001"
+    },
+    "payment_term_id": "",
+    "po_number": "",
+    "po_id": "",
+    "gross_total": "29253.72",
+    "subtotal": "26042.68",
+    "total_tax_amount": "3211.04",
+    "discount_amount": "",
+    "freight_charges": "",
+    "insurance_charges": "",
+    "extra_charges": "",
+    "excise_duties": "",
+    "taxes": [
+      {
+        "tax_type": "VAT",
+        "tax_name": "VAT 20%",
+        "tax_rate": "20%",
+        "tax_amount": "3211.04",
+        "tax_type_code": "GB_200_VAT"
+      }
+    ],
+    "line_items": [
+      {
+        "description": "Management Fee for May 2026",
+        "item_type": "SERVICE",
+        "uom": "",
+        "quantity": "1.00",
+        "unit_price": "14620.18",
+        "total": "14620.18",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Business Rates for May 2026",
+        "item_type": "SERVICE",
+        "uom": "",
+        "quantity": "1.00",
+        "unit_price": "9987.50",
+        "total": "9987.50",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Utilities for May 2026",
+        "item_type": "SERVICE",
+        "uom": "",
+        "quantity": "1.00",
+        "unit_price": "1435.00",
+        "total": "1435.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      }
+    ],
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "decision": {
+      "status": "NEEDS_REVIEW",
+      "reasons": [
+        "Supplier not found in master data"
+      ]
+    },
+    "source_document": "INV-15.pdf"
+  },
+  {
+    "invoice_number": "TLLIR72836045",
+    "invoice_date": "2025-06-09",
+    "due_date": "2025-07-07",
+    "invoice_type": "INVOICE",
+    "currency": "EUR",
+    "supplier": {
+      "name": "Speedwell Express Estonla AS",
+      "supplier_id": "",
+      "address": "Bahnholsirasse 32, 11415 Tallinn, ESTONIA",
+      "vat_id": "EE445462205"
+    },
+    "buyer": {
+      "company_code": "BOLTGROUP",
+      "business_unit_code": "EE001",
+      "location_code": "LOC_EE_001"
+    },
+    "payment_term_id": "",
+    "po_number": "",
+    "po_id": "",
+    "gross_total": "26.47",
+    "subtotal": "21.70",
+    "total_tax_amount": "4.77",
+    "discount_amount": "",
+    "freight_charges": "18.87",
+    "insurance_charges": "",
+    "extra_charges": "2.83",
+    "excise_duties": "",
+    "taxes": [
+      {
+        "tax_type": "KM",
+        "tax_name": "KM",
+        "tax_rate": "22.00%",
+        "tax_amount": "4.77",
+        "tax_type_code": ""
+      }
+    ],
+    "line_items": [
+      {
+        "description": "ECONOMY SELECT",
+        "item_type": "SERVICE",
+        "uom": "",
+        "quantity": "1.00",
+        "unit_price": "18.87",
+        "total": "18.87",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "FUEL SURCHARGE",
+        "item_type": "SERVICE",
+        "uom": "",
+        "quantity": "",
+        "unit_price": "2.83",
+        "total": "2.83",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      }
+    ],
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "decision": {
+      "status": "NEEDS_REVIEW",
+      "reasons": [
+        "Supplier not found in master data",
+        "Tax code not found in master data"
+      ]
+    },
+    "source_document": "INV-16.pdf"
+  },
+  {
+    "invoice_number": "",
+    "invoice_date": "",
+    "due_date": "",
+    "invoice_type": "INVOICE",
+    "currency": "GHC",
+    "supplier": {
+      "name": "Redwaler Technologies",
+      "supplier_id": "",
+      "address": "",
+      "vat_id": "C9765403675"
+    },
+    "buyer": {
+      "company_code": "BOLTGROUP",
+      "business_unit_code": "EE001",
+      "location_code": "LOC_EE_001"
+    },
+    "payment_term_id": "",
+    "po_number": "",
+    "po_id": "",
+    "gross_total": "8045.40",
+    "subtotal": "6600.00",
+    "total_tax_amount": "1445.40",
+    "discount_amount": "",
+    "freight_charges": "",
+    "insurance_charges": "",
+    "extra_charges": "",
+    "excise_duties": "",
+    "taxes": [
+      {
+        "tax_type": "NHIL",
+        "tax_name": "NHIL",
+        "tax_rate": "2.5",
+        "tax_amount": "165.00",
+        "tax_type_code": "TAX028"
+      },
+      {
+        "tax_type": "GETFund Levy",
+        "tax_name": "GETFund Levy",
+        "tax_rate": "2.5",
+        "tax_amount": "165.00",
+        "tax_type_code": ""
+      },
+      {
+        "tax_type": "COVID-19 Levy",
+        "tax_name": "COVID-19 Levy",
+        "tax_rate": "1",
+        "tax_amount": "66.00",
+        "tax_type_code": ""
+      },
+      {
+        "tax_type": "VAT",
+        "tax_name": "VAT",
+        "tax_rate": "15",
+        "tax_amount": "1049.40",
+        "tax_type_code": ""
+      }
+    ],
+    "line_items": [
+      {
+        "description": "Meal per head",
+        "item_type": "SERVICE",
+        "uom": "",
+        "quantity": "60",
+        "unit_price": "90.00",
+        "total": "5400.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Transportation and Set up",
+        "item_type": "SERVICE",
+        "uom": "",
+        "quantity": "",
+        "unit_price": "1200.00",
+        "total": "1200.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      }
+    ],
+    "validation": {
+      "valid": false,
+      "errors": [
+        "Missing required field: invoice_number",
+        "Missing required field: invoice_date"
+      ]
+    },
+    "decision": {
+      "status": "NEEDS_REVIEW",
+      "reasons": [
+        "Missing required field: invoice_number",
+        "Missing required field: invoice_date"
+      ]
+    },
+    "source_document": "INV-19.pdf"
+  },
+  {
+    "invoice_number": "20423591",
+    "invoice_date": "2026-02-16",
+    "due_date": "2026-03-08",
+    "invoice_type": "INVOICE",
+    "currency": "CHF",
+    "supplier": {
+      "name": "Elektra AG",
+      "supplier_id": "",
+      "address": "Avenida Central 60\n8005 Zurich",
+      "vat_id": "CHE 726 094710"
+    },
+    "buyer": {
+      "company_code": "BOLTGROUP",
+      "business_unit_code": "EE001",
+      "location_code": "LOC_EE_001"
+    },
+    "payment_term_id": "",
+    "po_number": "",
+    "po_id": "",
+    "gross_total": "12.10",
+    "subtotal": "11.19",
+    "total_tax_amount": "0.91",
+    "discount_amount": "",
+    "freight_charges": "",
+    "insurance_charges": "",
+    "extra_charges": "",
+    "excise_duties": "",
+    "taxes": [
+      {
+        "tax_type": "VAT",
+        "tax_name": "VAT 8.10%",
+        "tax_rate": "8.10",
+        "tax_amount": "0.91",
+        "tax_type_code": "CH_081_VAT"
+      }
+    ],
+    "line_items": [
+      {
+        "description": "King Tony Cap 1/2 & quot Torx tip with T4Sx6Omm hole 24 Months Warranty (2/16/2026 2/16 2028)",
+        "item_type": "SERVICE",
+        "uom": "",
+        "quantity": "1",
+        "unit_price": "11.19",
+        "total": "11.19",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      }
+    ],
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "decision": {
+      "status": "NEEDS_REVIEW",
+      "reasons": [
+        "Supplier not found in master data"
+      ]
+    },
+    "source_document": "INV-20.pdf"
+  },
+  {
+    "invoice_number": "9884313366",
+    "invoice_date": "2026-04-06",
+    "due_date": "2026-05-06",
+    "invoice_type": "INVOICE",
+    "currency": "EUR",
+    "supplier": {
+      "name": "Oakhaven Partners LDA",
+      "supplier_id": "",
+      "address": "Street 8\n2799-554 LINDA-A-VELHA",
+      "vat_id": "PT 059 909 082"
+    },
+    "buyer": {
+      "company_code": "BOLTGROUP",
+      "business_unit_code": "EE001",
+      "location_code": "LOC_EE_001"
+    },
+    "payment_term_id": "Net_30",
+    "po_number": "FTOU368444",
+    "po_id": "",
+    "gross_total": "868.51",
+    "subtotal": "868.51",
+    "total_tax_amount": "100.19",
+    "discount_amount": "10.19",
+    "freight_charges": "",
+    "insurance_charges": "",
+    "extra_charges": "",
+    "excise_duties": "",
+    "taxes": [
+      {
+        "tax_type": "IVA",
+        "tax_name": "IMPOSTO SOBRE VALOR ACRESCENTADO",
+        "tax_rate": "23",
+        "tax_amount": "100.19",
+        "tax_type_code": "PT_230_IVA"
+      }
+    ],
+    "line_items": [
+      {
+        "description": "SICAL SUPER BAR Cale Grao GxIkg NIPT",
+        "item_type": "SERVICE",
+        "uom": "UNDI",
+        "quantity": "24.000",
+        "unit_price": "34.69",
+        "total": "407.95",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Chocolate Quente 12(25,209) NI",
+        "item_type": "SERVICE",
+        "uom": "",
+        "quantity": "1.000",
+        "unit_price": "10.01",
+        "total": "10.01",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "NESCAFE Acucar Std 1x2 8kg PT",
+        "item_type": "SERVICE",
+        "uom": "",
+        "quantity": "1.000",
+        "unit_price": "8.30",
+        "total": "8.30",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "AHMAD Inf MentaHcLim 6(20k1,59)NIPT",
+        "item_type": "SERVICE",
+        "uom": "",
+        "quantity": "3.000",
+        "unit_price": "2.94",
+        "total": "8.82",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "AHMAD Inf Camomila 6(20k1,S9)NIPT",
+        "item_type": "SERVICE",
+        "uom": "",
+        "quantity": "3.000",
+        "unit_price": "2.94",
+        "total": "8.82",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      }
+    ],
+    "validation": {
+      "valid": false,
+      "errors": [
+        "Line 1: quantity × unit_price does not match total",
+        "Sum of line item totals does not match subtotal",
+        "Subtotal + tax does not match gross total"
+      ]
+    },
+    "decision": {
+      "status": "NEEDS_REVIEW",
+      "reasons": [
+        "Line 1: quantity × unit_price does not match total",
+        "Sum of line item totals does not match subtotal",
+        "Subtotal + tax does not match gross total"
+      ]
+    },
+    "source_document": "INV-21.pdf"
+  },
+  {
+    "invoice_number": "EST-259684",
+    "invoice_date": "2025-12-31",
+    "due_date": "",
+    "invoice_type": "ESTIMATE",
+    "currency": "GHS",
+    "supplier": {
+      "name": "Kingsley Supply LIMITED",
+      "supplier_id": "",
+      "address": "Rua do Ouro 88\nGhana",
+      "vat_id": ""
+    },
+    "buyer": {
+      "company_code": "BOLTGROUP",
+      "business_unit_code": "EE001",
+      "location_code": "LOC_EE_001"
+    },
+    "payment_term_id": "",
+    "po_number": "",
+    "po_id": "",
+    "gross_total": "13724.19",
+    "subtotal": "13646.04",
+    "total_tax_amount": "78.15",
+    "discount_amount": "",
+    "freight_charges": "",
+    "insurance_charges": "",
+    "extra_charges": "",
+    "excise_duties": "",
+    "taxes": [
+      {
+        "tax_type": "TAX",
+        "tax_name": "GETFund",
+        "tax_rate": "2.59",
+        "tax_amount": "8.92",
+        "tax_type_code": ""
+      },
+      {
+        "tax_type": "TAX",
+        "tax_name": "NHIL",
+        "tax_rate": "2.59",
+        "tax_amount": "8.92",
+        "tax_type_code": ""
+      },
+      {
+        "tax_type": "TAX",
+        "tax_name": "Covid Levy",
+        "tax_rate": "1",
+        "tax_amount": "3.57",
+        "tax_type_code": ""
+      },
+      {
+        "tax_type": "TAX",
+        "tax_name": "VAT Output-15",
+        "tax_rate": "15",
+        "tax_amount": "56.74",
+        "tax_type_code": ""
+      }
+    ],
+    "line_items": [
+      {
+        "description": "Custom Duties IASOO1",
+        "item_type": "SERVICE",
+        "uom": "",
+        "quantity": "1.00",
+        "unit_price": "13289.19",
+        "total": "13289.19",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Service Charges FDXOOO1",
+        "item_type": "SERVICE",
+        "uom": "",
+        "quantity": "1.00",
+        "unit_price": "356.85",
+        "total": "356.85",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      }
+    ],
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "decision": {
+      "status": "NEEDS_REVIEW",
+      "reasons": [
+        "Supplier not found in master data",
+        "Tax code not found in master data",
+        "Tax code not found in master data",
+        "Tax code not found in master data",
+        "Tax code not found in master data"
+      ]
+    },
+    "source_document": "INV-23.pdf"
+  },
+  {
+    "invoice_number": "FAC A98/712",
+    "invoice_date": "2026-04-13",
+    "due_date": "2026-05-13",
+    "invoice_type": "INVOICE",
+    "currency": "EUR",
+    "supplier": {
+      "name": "Fairmont Services LDA",
+      "supplier_id": "",
+      "address": "High Street 34\n1000-137 LISBOA",
+      "vat_id": "PT456472637"
+    },
+    "buyer": {
+      "company_code": "BOLTGROUP",
+      "business_unit_code": "EE001",
+      "location_code": "LOC_EE_001"
+    },
+    "payment_term_id": "Net_30",
+    "po_number": "",
+    "po_id": "",
+    "gross_total": "176.00",
+    "subtotal": "143.09",
+    "total_tax_amount": "32.91",
+    "discount_amount": "0.00",
+    "freight_charges": "0.00",
+    "insurance_charges": "",
+    "extra_charges": "",
+    "excise_duties": "",
+    "taxes": [
+      {
+        "tax_type": "IVA",
+        "tax_name": "IVA",
+        "tax_rate": "23.0",
+        "tax_amount": "32.91",
+        "tax_type_code": "PT_230_IVA"
+      }
+    ],
+    "line_items": [
+      {
+        "description": "FOT /IMPRESSAO A4 CORES A4 400,00 UNI",
+        "item_type": "SERVICE",
+        "uom": "UNI",
+        "quantity": "400.00",
+        "unit_price": "0.400",
+        "total": "160.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "ESTUD. FLI FOLHA 80g BRANCO A4 400,00 UNI",
+        "item_type": "SERVICE",
+        "uom": "UNI",
+        "quantity": "400.00",
+        "unit_price": "0.000",
+        "total": "0.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "FL2 FOLHA 120g BRANCO A4 200,00 UNI",
+        "item_type": "SERVICE",
+        "uom": "UNI",
+        "quantity": "200.00",
+        "unit_price": "0.080",
+        "total": "16.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      }
+    ],
+    "validation": {
+      "valid": false,
+      "errors": [
+        "Sum of line item totals does not match subtotal"
+      ]
+    },
+    "decision": {
+      "status": "NEEDS_REVIEW",
+      "reasons": [
+        "Sum of line item totals does not match subtotal"
+      ]
+    },
+    "source_document": "INV-25.pdf"
+  },
+  {
+    "invoice_number": "",
+    "invoice_date": "2025-02-08",
+    "due_date": "",
+    "invoice_type": "INVOICE",
+    "currency": "MYR",
+    "supplier": {
+      "name": "Wa F Torthuin",
+      "supplier_id": "",
+      "address": "Mid Valley City; Lingkaran Syed Putra 47010 59200 Kuala Lumput Malaysa",
+      "vat_id": ""
+    },
+    "buyer": {
+      "company_code": "BOLTGROUP",
+      "business_unit_code": "EE001",
+      "location_code": "LOC_EE_001"
+    },
+    "payment_term_id": "",
+    "po_number": "",
+    "po_id": "",
+    "gross_total": "873.53",
+    "subtotal": "873.53",
+    "total_tax_amount": "21.90",
+    "discount_amount": "0.00",
+    "freight_charges": "",
+    "insurance_charges": "",
+    "extra_charges": "",
+    "excise_duties": "",
+    "taxes": [
+      {
+        "tax_type": "SST",
+        "tax_name": "SST",
+        "tax_rate": "",
+        "tax_amount": "21.90",
+        "tax_type_code": ""
+      }
+    ],
+    "line_items": [
+      {
+        "description": "VMC Wipes",
+        "item_type": "SERVICE",
+        "uom": "",
+        "quantity": "120",
+        "unit_price": "28.40",
+        "total": "28.40",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "PEEL FRESH MANGO",
+        "item_type": "SERVICE",
+        "uom": "5k9os",
+        "quantity": "1",
+        "unit_price": "10.95",
+        "total": "21.90",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "NOI MIXED ROOT CHiPS",
+        "item_type": "SERVICE",
+        "uom": "65G",
+        "quantity": "1",
+        "unit_price": "1.60",
+        "total": "7.20",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "SWEET N SALTY",
+        "item_type": "SERVICE",
+        "uom": "Iz0G",
+        "quantity": "1",
+        "unit_price": "15.90",
+        "total": "63.60",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "CHINA SHINE",
+        "item_type": "SERVICE",
+        "uom": "(7-1kG)",
+        "quantity": "1",
+        "unit_price": "7.20",
+        "total": "7.20",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "GRAPE",
+        "item_type": "SERVICE",
+        "uom": "SQOG",
+        "quantity": "1",
+        "unit_price": "11.80",
+        "total": "23.60",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "chiPS SALTN",
+        "item_type": "SERVICE",
+        "uom": "1426",
+        "quantity": "1",
+        "unit_price": "15.50",
+        "total": "31.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "TONG Nut Mix",
+        "item_type": "SERVICE",
+        "uom": "HONEY I-GM",
+        "quantity": "1",
+        "unit_price": "17.00",
+        "total": "34.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "2F SHARE BAG",
+        "item_type": "SERVICE",
+        "uom": "IOXI7G",
+        "quantity": "1",
+        "unit_price": "12.10",
+        "total": "24.20",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "BAR",
+        "item_type": "SERVICE",
+        "uom": "1386",
+        "quantity": "1",
+        "unit_price": "15.20",
+        "total": "30.40",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "CREAM",
+        "item_type": "SERVICE",
+        "uom": "JOOG",
+        "quantity": "1",
+        "unit_price": "5.95",
+        "total": "5.95",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "CEO WHITE",
+        "item_type": "SERVICE",
+        "uom": "S00G",
+        "quantity": "1",
+        "unit_price": "4.90",
+        "total": "4.90",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "DAIRY ThicK &",
+        "item_type": "SERVICE",
+        "uom": "IS0G",
+        "quantity": "1",
+        "unit_price": "9.50",
+        "total": "57.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "CAFE OAT Mil",
+        "item_type": "SERVICE",
+        "uom": "300G",
+        "quantity": "1",
+        "unit_price": "20.50",
+        "total": "57.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "GREER",
+        "item_type": "SERVICE",
+        "uom": "1606",
+        "quantity": "1",
+        "unit_price": "12.60",
+        "total": "25.20",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "ThINS ChiPs Sour CREAM &",
+        "item_type": "SERVICE",
+        "uom": "17SG",
+        "quantity": "1",
+        "unit_price": "15.90",
+        "total": "31.80",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "GLiIcO PRETZ SWEET CORN",
+        "item_type": "SERVICE",
+        "uom": "JIG",
+        "quantity": "1",
+        "unit_price": "2.00",
+        "total": "8.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "CAMPAELL 5 INST WLD SoUP",
+        "item_type": "SERVICE",
+        "uom": "3X16 BG",
+        "quantity": "1",
+        "unit_price": "5.45",
+        "total": "32.70",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "PREGO MAC",
+        "item_type": "SERVICE",
+        "uom": "71g",
+        "quantity": "1",
+        "unit_price": "4.85",
+        "total": "24.25",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "LYS chIPS",
+        "item_type": "SERVICE",
+        "uom": "ITOG",
+        "quantity": "1",
+        "unit_price": "14.60",
+        "total": "29.20",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "WHITE",
+        "item_type": "SERVICE",
+        "uom": "1206",
+        "quantity": "1",
+        "unit_price": "10.50",
+        "total": "10.50",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "HONEY TeA",
+        "item_type": "SERVICE",
+        "uom": "150G",
+        "quantity": "1",
+        "unit_price": "4.05",
+        "total": "44.85",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "ORG CHIA SEEDS",
+        "item_type": "SERVICE",
+        "uom": "200G",
+        "quantity": "1",
+        "unit_price": "19.90",
+        "total": "19.90",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      }
+    ],
+    "validation": {
+      "valid": false,
+      "errors": [
+        "Missing required field: invoice_number",
+        "Line 1: quantity × unit_price does not match total",
+        "Line 2: quantity × unit_price does not match total",
+        "Line 3: quantity × unit_price does not match total",
+        "Line 4: quantity × unit_price does not match total",
+        "Line 6: quantity × unit_price does not match total",
+        "Line 7: quantity × unit_price does not match total",
+        "Line 8: quantity × unit_price does not match total",
+        "Line 9: quantity × unit_price does not match total",
+        "Line 10: quantity × unit_price does not match total",
+        "Line 13: quantity × unit_price does not match total",
+        "Line 14: quantity × unit_price does not match total",
+        "Line 15: quantity × unit_price does not match total",
+        "Line 16: quantity × unit_price does not match total",
+        "Line 17: quantity × unit_price does not match total",
+        "Line 18: quantity × unit_price does not match total",
+        "Line 19: quantity × unit_price does not match total",
+        "Line 20: quantity × unit_price does not match total",
+        "Line 22: quantity × unit_price does not match total",
+        "Sum of line item totals does not match subtotal",
+        "Subtotal + tax does not match gross total"
+      ]
+    },
+    "decision": {
+      "status": "NEEDS_REVIEW",
+      "reasons": [
+        "Missing required field: invoice_number",
+        "Line 1: quantity × unit_price does not match total",
+        "Line 2: quantity × unit_price does not match total",
+        "Line 3: quantity × unit_price does not match total",
+        "Line 4: quantity × unit_price does not match total",
+        "Line 6: quantity × unit_price does not match total",
+        "Line 7: quantity × unit_price does not match total",
+        "Line 8: quantity × unit_price does not match total",
+        "Line 9: quantity × unit_price does not match total",
+        "Line 10: quantity × unit_price does not match total",
+        "Line 13: quantity × unit_price does not match total",
+        "Line 14: quantity × unit_price does not match total",
+        "Line 15: quantity × unit_price does not match total",
+        "Line 16: quantity × unit_price does not match total",
+        "Line 17: quantity × unit_price does not match total",
+        "Line 18: quantity × unit_price does not match total",
+        "Line 19: quantity × unit_price does not match total",
+        "Line 20: quantity × unit_price does not match total",
+        "Line 22: quantity × unit_price does not match total",
+        "Sum of line item totals does not match subtotal",
+        "Subtotal + tax does not match gross total"
+      ]
+    },
+    "source_document": "INV-26.pdf"
+  },
+  {
+    "invoice_number": "INV-27",
+    "invoice_date": "2025-06-03",
+    "due_date": "2025-07-03",
+    "invoice_type": "INVOICE",
+    "currency": "KES",
+    "supplier": {
+      "name": "Oakhaven Supply Ltd",
+      "supplier_id": "",
+      "address": "Lindenstrasse 8\nP.O Box 14108, Nairobi, Kenya\n00400 KEN",
+      "vat_id": "P088353697W"
+    },
+    "buyer": {
+      "company_code": "BOLTGROUP",
+      "business_unit_code": "EE001",
+      "location_code": "LOC_EE_001"
+    },
+    "payment_term_id": "Net_30",
+    "po_number": "",
+    "po_id": "",
+    "gross_total": "70654.30",
+    "subtotal": "60908.88",
+    "total_tax_amount": "9745.42",
+    "discount_amount": "",
+    "freight_charges": "",
+    "insurance_charges": "",
+    "extra_charges": "",
+    "excise_duties": "",
+    "taxes": [
+      {
+        "tax_type": "VAT",
+        "tax_name": "VAT @ 16%",
+        "tax_rate": "16",
+        "tax_amount": "9745.42",
+        "tax_type_code": "KEN_160_VAT"
+      }
+    ],
+    "line_items": [
+      {
+        "description": "Handling Out (per CBM) Handling Out of POS DEVICES(SUNMI VZPRO) on 19th May 0.00686CBM 40 units",
+        "item_type": "SERVICE",
+        "uom": "Std",
+        "quantity": "0.2744",
+        "unit_price": "500.00",
+        "total": "137.20",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Transport Transport of POS devices(SUNMI VZPRO) on 4th April",
+        "item_type": "SERVICE",
+        "uom": "Std",
+        "quantity": "1",
+        "unit_price": "3000.00",
+        "total": "3000.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Transport Transport of POS DEVICES(SUNMI VZPRO) on 19th May",
+        "item_type": "SERVICE",
+        "uom": "Std",
+        "quantity": "1",
+        "unit_price": "1500.00",
+        "total": "1500.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Storage charges Storage charges for POS devices(SUNMI V2PRO) from Ist to 19th 0.00686 CBM* 311units*19days",
+        "item_type": "SERVICE",
+        "uom": "Std",
+        "quantity": "40.53574",
+        "unit_price": "30.00",
+        "total": "1216.07",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Storage charges Storage charges for POS devices(SUNMI V2PRO) from 2Oth to 31st May 0.00686 CBM* 271units*12days",
+        "item_type": "SERVICE",
+        "uom": "Std",
+        "quantity": "22.30872",
+        "unit_price": "30.00",
+        "total": "669.26",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Storage charges Storage charges for Food deliverybag(insulated bag) from Ist to 31st May 0.0297 CBM 1788 units 31 days",
+        "item_type": "SERVICE",
+        "uom": "Std",
+        "quantity": "1646.2116",
+        "unit_price": "30.00",
+        "total": "49386.35",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Stock Management tee Monthly stock Management fee",
+        "item_type": "SERVICE",
+        "uom": "Std",
+        "quantity": "1",
+        "unit_price": "5000.00",
+        "total": "5000.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      }
+    ],
+    "validation": {
+      "valid": true,
+      "errors": []
+    },
+    "decision": {
+      "status": "NEEDS_REVIEW",
+      "reasons": [
+        "Supplier not found in master data"
+      ]
+    },
+    "source_document": "INV-27.pdf"
+  },
+  {
+    "invoice_number": "3025139",
+    "invoice_date": "2026-02-28",
+    "due_date": "2026-03-30",
+    "invoice_type": "INVOICE",
+    "currency": "DKK",
+    "supplier": {
+      "name": "Northwind Services Dk Aps",
+      "supplier_id": "",
+      "address": "Lindenstrasse 3\n2610 Rodovre\nDanmark",
+      "vat_id": "DK74347584"
+    },
+    "buyer": {
+      "company_code": "BOLTGROUP",
+      "business_unit_code": "EE001",
+      "location_code": "LOC_EE_001"
+    },
+    "payment_term_id": "Net_30",
+    "po_number": "",
+    "po_id": "",
+    "gross_total": "4478.20",
+    "subtotal": "3582.56",
+    "total_tax_amount": "895.64",
+    "discount_amount": "",
+    "freight_charges": "",
+    "insurance_charges": "",
+    "extra_charges": "",
+    "excise_duties": "",
+    "taxes": [
+      {
+        "tax_type": "Moms",
+        "tax_name": "Moms",
+        "tax_rate": "25",
+        "tax_amount": "895.64",
+        "tax_type_code": "SE_250_MOMS"
+      }
+    ],
+    "line_items": [
+      {
+        "description": "Bolgepap",
+        "item_type": "SERVICE",
+        "uom": "KG",
+        "quantity": "10",
+        "unit_price": "0.521",
+        "total": "5.21",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Lithium-ion bat: Lowgrade",
+        "item_type": "SERVICE",
+        "uom": "KG",
+        "quantity": "35",
+        "unit_price": "32.427",
+        "total": "1134.95",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Trae, Klasse A2",
+        "item_type": "SERVICE",
+        "uom": "KG",
+        "quantity": "100",
+        "unit_price": "2.632",
+        "total": "263.20",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Transport Liftbil, Farligt affald",
+        "item_type": "SERVICE",
+        "uom": "STK",
+        "quantity": "1",
+        "unit_price": "513.00",
+        "total": "513.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Transport enhed liftbil",
+        "item_type": "SERVICE",
+        "uom": "STK",
+        "quantity": "1",
+        "unit_price": "513.00",
+        "total": "513.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Tomning 660L minicontainer",
+        "item_type": "SERVICE",
+        "uom": "STK",
+        "quantity": "1",
+        "unit_price": "172.00",
+        "total": "172.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Oparbejdning papir",
+        "item_type": "SERVICE",
+        "uom": "KG",
+        "quantity": "10",
+        "unit_price": "0.69",
+        "total": "6.90",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Vermiculite, 100 L, salg",
+        "item_type": "SERVICE",
+        "uom": "STK",
+        "quantity": "1",
+        "unit_price": "355.186",
+        "total": "355.19",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Vejbenyttelsesafgift",
+        "item_type": "SERVICE",
+        "uom": "STK",
+        "quantity": "1",
+        "unit_price": "65.25",
+        "total": "65.25",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Miljoindberetning",
+        "item_type": "SERVICE",
+        "uom": "STK",
+        "quantity": "1",
+        "unit_price": "119.00",
+        "total": "119.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Fakturaadministration",
+        "item_type": "SERVICE",
+        "uom": "STK",
+        "quantity": "1",
+        "unit_price": "200.00",
+        "total": "200.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Leje minicont 660 Itr. m/las",
+        "item_type": "SERVICE",
+        "uom": "STK",
+        "quantity": "1",
+        "unit_price": "120.00",
+        "total": "120.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Leje minicont 240 Itr:",
+        "item_type": "SERVICE",
+        "uom": "STK",
+        "quantity": "3",
+        "unit_price": "60.00",
+        "total": "180.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Leje Plastfad, 120 Itr;",
+        "item_type": "SERVICE",
+        "uom": "STK",
+        "quantity": "1",
+        "unit_price": "156.86",
+        "total": "156.86",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Leje minicont: 660 Itr:",
+        "item_type": "SERVICE",
+        "uom": "STK",
+        "quantity": "2",
+        "unit_price": "112.00",
+        "total": "224.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      },
+      {
+        "description": "Leje Plast stativer",
+        "item_type": "SERVICE",
+        "uom": "STK",
+        "quantity": "1",
+        "unit_price": "67.00",
+        "total": "67.00",
+        "discount": "",
+        "discount_percentage": "",
+        "tax_rate": "",
+        "tax_amount": "",
+        "taxes": []
+      }
+    ],
+    "validation": {
+      "valid": false,
+      "errors": [
+        "Sum of line item totals does not match subtotal"
+      ]
+    },
+    "decision": {
+      "status": "NEEDS_REVIEW",
+      "reasons": [
+        "Sum of line item totals does not match subtotal"
+      ]
+    },
+    "source_document": "INV-28.pdf"
+  },
+  {
+    "source_document": "INV-31.pdf",
+    "processing_error": "Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1073. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "decision": {
+      "status": "PROCESSING_ERROR",
+      "reasons": [
+        "Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1073. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      ]
+    }
+  },
+  {
+    "source_document": "INV-32.pdf",
+    "processing_error": "Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 2048. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "decision": {
+      "status": "PROCESSING_ERROR",
+      "reasons": [
+        "Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 2048. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      ]
+    }
+  },
+  {
+    "source_document": "INV-33.pdf",
+    "processing_error": "Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 2048. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "decision": {
+      "status": "PROCESSING_ERROR",
+      "reasons": [
+        "Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 2048. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      ]
+    }
+  },
+  {
+    "source_document": "INV-34.pdf",
+    "processing_error": "Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 2048. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "decision": {
+      "status": "PROCESSING_ERROR",
+      "reasons": [
+        "Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 2048. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      ]
+    }
+  },
+  {
+    "source_document": "INV-35.pdf",
+    "processing_error": "Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1574. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "decision": {
+      "status": "PROCESSING_ERROR",
+      "reasons": [
+        "Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1574. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      ]
+    }
+  },
+  {
+    "source_document": "INV-36.pdf",
+    "processing_error": "Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 2048. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "decision": {
+      "status": "PROCESSING_ERROR",
+      "reasons": [
+        "Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 2048. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      ]
+    }
+  },
+  {
+    "source_document": "INV-37.pdf",
+    "processing_error": "Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 2048. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "decision": {
+      "status": "PROCESSING_ERROR",
+      "reasons": [
+        "Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 2048. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      ]
+    }
+  }
+]
