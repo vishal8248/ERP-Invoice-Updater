@@ -1,6 +1,10 @@
 {
   "file": "INV-13.pdf",
   "payables": [],
-  "declined": [],
-  "processing_error": "Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01k5p598c5ffrbhcynmzh3jb3x` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1566. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  "declined": [
+    {
+      "doc_type": "UNKNOWN",
+      "reason": "ERP recomputed gross does not match document gross total"
+    }
+  ]
 }

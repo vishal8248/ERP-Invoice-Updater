@@ -4,7 +4,7 @@
   "declined": [
     {
       "doc_type": "UNKNOWN",
-      "reason": "Sum of line item totals does not match subtotal"
+      "reason": "Sum of line item totals does not match subtotal; ERP recomputed gross does not match document gross total"
     }
   ]
 }

@@ -4,7 +4,7 @@
   "declined": [
     {
       "doc_type": "UNKNOWN",
-      "reason": "Supplier not found in master data"
+      "reason": "Supplier not found in master data; Tax code not found in master data"
     }
   ]
 }

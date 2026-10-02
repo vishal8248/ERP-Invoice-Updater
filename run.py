@@ -15,6 +15,7 @@ from app.master_data import (
 )
 from app.validation import validate_autodraft
 from app.decision import make_decision
+from erp import erp_book
 
 
 DOCUMENTS_DIR = Path("documents")
@@ -43,7 +44,7 @@ def resolve_master_data(result):
         result.get("po_number", "")
     )
 
-    # Resolve tax type code.
+    # Resolve tax type codes.
     supplier_vat = result["supplier"].get("vat_id", "")
     supplier_country = ""
 
@@ -75,37 +76,89 @@ def process_pdf(pdf_path):
     # Step 2: Extract text/OCR content.
     extracted = extract_content(document)
 
-    # Step 3: Convert extracted content into plain text.
+    # Step 3: Combine page text.
     document_text = "\n\n".join(
         page.get("text", "")
         for page in extracted.get("pages", [])
     )
 
-    # Step 4: Extract structured fields using the LLM.
+    # Step 4: Extract structured invoice fields.
     understood = extract_fields(document_text)
 
-    # Step 5: Normalize extracted fields to project schema.
+    # Step 5: Normalize to autodraft schema.
     result = normalize(understood)
 
     # Step 6: Resolve master data.
     result = resolve_master_data(result)
 
-    # Step 7: Validate the normalized invoice.
+    # Step 7: Run structural and accounting validations.
     validation_errors = validate_autodraft(result)
+
+    # Step 8: Compare against the official ERP recomputation.
+    document_gross = result.get("gross_total", "")
+
+    try:
+        erp_result = erp_book(result)
+        erp_gross = erp_result.get("will_book_gross")
+
+        try:
+            document_gross_value = float(
+                str(document_gross)
+                .replace("€", "")
+                .replace("$", "")
+                .replace("£", "")
+                .replace("₹", "")
+                .strip()
+            )
+        except (ValueError, TypeError):
+            document_gross_value = None
+
+        if (
+            document_gross_value is not None
+            and erp_gross is not None
+            and abs(
+                erp_gross - document_gross_value
+            ) > 0.01
+        ):
+            validation_errors.append(
+                "ERP recomputed gross does not match "
+                "document gross total"
+            )
+
+        result["erp"] = {
+            "will_book_gross": erp_gross,
+            "currency": erp_result.get(
+                "currency",
+                ""
+            )
+        }
+
+    except Exception as error:
+        result["erp"] = {
+            "error": str(error)
+        }
+
+        validation_errors.append(
+            "ERP recomputation failed"
+        )
+
+    # Remove duplicate validation messages.
+    validation_errors = list(
+        dict.fromkeys(validation_errors)
+    )
 
     result["validation"] = {
         "valid": len(validation_errors) == 0,
         "errors": validation_errors
     }
 
-    # Step 8: Make final processing decision.
+    # Step 9: Final decision.
     result["decision"] = make_decision(result)
 
     return result
 
 
 def build_output(pdf_path, result):
-    # Get final decision status.
     status = result.get(
         "decision",
         {}
@@ -114,7 +167,6 @@ def build_output(pdf_path, result):
         ""
     )
 
-    # Handle processing errors.
     if status == "PROCESSING_ERROR":
         return {
             "file": pdf_path.name,
@@ -126,12 +178,12 @@ def build_output(pdf_path, result):
             )
         }
 
-    # Invoice is ready for draft.
     if status == "READY_FOR_DRAFT":
         payable = dict(result)
 
         payable.pop("decision", None)
         payable.pop("validation", None)
+        payable.pop("erp", None)
 
         return {
             "file": pdf_path.name,
@@ -139,7 +191,6 @@ def build_output(pdf_path, result):
             "declined": []
         }
 
-    # Invoice needs review.
     return {
         "file": pdf_path.name,
         "payables": [],
@@ -161,13 +212,16 @@ def build_output(pdf_path, result):
 
 
 def save_output(pdf_path, output_data):
-    # Create output directory if needed.
+    # Create output directory.
     OUTPUT_DIR.mkdir(
         parents=True,
         exist_ok=True
     )
 
-    output_file = OUTPUT_DIR / f"{pdf_path.stem}.json"
+    output_file = (
+        OUTPUT_DIR /
+        f"{pdf_path.stem}.json"
+    )
 
     with open(
         output_file,
@@ -184,24 +238,6 @@ def save_output(pdf_path, output_data):
     return output_file
 
 
-def print_debug_result(result):
-    # Print the complete internal result.
-    # This helps diagnose extraction and validation problems.
-    print()
-    print("# DEBUG RESULT")
-    print()
-
-    print(
-        json.dumps(
-            result,
-            indent=2,
-            ensure_ascii=False
-        )
-    )
-
-    print()
-
-
 def process_single(pdf_path):
     print()
     print(f"Processing: {pdf_path.name}")
@@ -209,9 +245,6 @@ def process_single(pdf_path):
 
     try:
         result = process_pdf(pdf_path)
-
-        # Temporary diagnostic output.
-        print_debug_result(result)
 
         output_data = build_output(
             pdf_path,
@@ -254,14 +287,12 @@ def process_single(pdf_path):
         print(
             f"ERROR: {type(error).__name__}: {error}"
         )
-
         print(
             f"Saved error result: {output_file}"
         )
 
 
 def process_all():
-    # Find all PDFs.
     pdf_files = sorted(
         DOCUMENTS_DIR.glob("*.pdf")
     )
@@ -317,21 +348,17 @@ def process_all():
 
             if status == "READY_FOR_DRAFT":
                 ready += 1
-
             elif status == "NEEDS_REVIEW":
                 review += 1
-
             elif status == "PROCESSING_ERROR":
                 errors += 1
 
             print(
                 f"Status: {status}"
             )
-
             print(
                 f"Saved: {output_file}"
             )
-
             print()
 
         except Exception as error:
@@ -352,11 +379,9 @@ def process_all():
             print(
                 f"ERROR: {type(error).__name__}: {error}"
             )
-
             print(
                 f"Saved: {output_file}"
             )
-
             print()
 
     print()
@@ -383,18 +408,21 @@ def process_all():
 def main():
     # No argument means process the default invoice.
     if len(sys.argv) == 1:
-        pdf_path = DOCUMENTS_DIR / "INV-01.pdf"
+        pdf_path = (
+            DOCUMENTS_DIR /
+            "INV-01.pdf"
+        )
         process_single(pdf_path)
         return
 
     argument = sys.argv[1]
 
-    # Process all PDFs.
+    # Process all documents.
     if argument == "--all":
         process_all()
         return
 
-    # Process one specific PDF.
+    # Process one document.
     pdf_path = Path(argument)
 
     if not pdf_path.exists():

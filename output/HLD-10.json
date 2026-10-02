@@ -4,7 +4,7 @@
   "declined": [
     {
       "doc_type": "UNKNOWN",
-      "reason": "Line 1: quantity × unit_price does not match total; Line 2: quantity × unit_price does not match total; Line 3: quantity × unit_price does not match total; Line 4: quantity × unit_price does not match total; Sum of line item totals does not match subtotal"
+      "reason": "Line 1: quantity x unit_price does not match total; Line 2: quantity x unit_price does not match total; Line 3: quantity x unit_price does not match total; Line 4: quantity x unit_price does not match total; ERP recomputed gross does not match document gross total"
     }
   ]
 }
