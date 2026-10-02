@@ -12,27 +12,24 @@ client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 MODEL = "qwen/qwen3.8-27b"
 
 
-def build_prompt(document_text: str) -> str:
-    return f"""
-Extract accounting information from this document.
+def extract_fields(text: str) -> dict:
+    prompt = f"""
+Extract invoice data from the document text below.
+
+Return ONLY valid JSON.
 
 Rules:
-- Return JSON only.
-- Ground every value in the document.
-- Never invent values.
-- Use "" when a scalar value is unknown.
-- Use [] when a list is unknown.
-- Dates must be YYYY-MM-DD.
-- Numbers must use dot-decimal format.
-- unit_price is NET and tax-exclusive.
-- Preserve tax placement from the document.
-- Do not calculate ERP totals.
-- Credit documents use invoice_type "CREDIT_MEMO".
+- Extract only information present in the document.
+- Never invent missing values.
+- Use "" for missing values.
+- Keep numeric values as strings.
+- Convert dates to YYYY-MM-DD.
+- Convert decimal values to dot-decimal format.
+- Extract the supplier VAT ID exactly as printed.
+- Extract every invoice line.
+- Preserve tax information exactly as printed.
 
-Document:
-{document_text}
-
-Return exactly this JSON structure:
+JSON structure:
 
 {{
   "invoice_number": "",
@@ -43,7 +40,6 @@ Return exactly this JSON structure:
 
   "supplier": {{
     "name": "",
-    "supplier_id": "",
     "address": "",
     "vat_id": ""
   }},
@@ -56,7 +52,6 @@ Return exactly this JSON structure:
 
   "payment_term_id": "",
   "po_number": "",
-  "po_id": "",
 
   "gross_total": "",
   "subtotal": "",
@@ -68,37 +63,42 @@ Return exactly this JSON structure:
   "extra_charges": "",
   "excise_duties": "",
 
-  "taxes": [],
+  "taxes": [
+    {{
+      "tax_type": "",
+      "tax_name": "",
+      "tax_rate": "",
+      "tax_amount": ""
+    }}
+  ],
 
-  "line_items": []
+  "line_items": [
+    {{
+      "line_number": "",
+      "description": "",
+      "quantity": "",
+      "unit_of_measure": "",
+      "unit_price": "",
+      "line_total": ""
+    }}
+  ]
 }}
+
+DOCUMENT TEXT:
+
+{text}
 """
-
-
-def extract_fields(extracted: dict) -> dict:
-    text = "\n".join(
-        page["text"]
-        for page in extracted["pages"]
-        if page["text"]
-    )
 
     response = client.chat.completions.create(
         model=MODEL,
         messages=[
             {
-                "role": "system",
-                "content": (
-                    "You extract structured accounting data from invoices. "
-                    "Return valid JSON only."
-                ),
-            },
-            {
                 "role": "user",
-                "content": build_prompt(text),
-            },
+                "content": prompt
+            }
         ],
         temperature=0,
-        response_format={"type": "json_object"},
+        response_format={"type": "json_object"}
     )
 
     return json.loads(response.choices[0].message.content)
